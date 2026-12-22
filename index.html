@@ -6,9 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Expense Duo" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=320" />
-  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=320" />
-  <title>Expense Tracker Duo v3.2</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=330" />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=330" />
+  <title>Expense Tracker Duo v3.3</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -73,7 +73,7 @@
       <div id="sidebar-app-icon" class="w-10 h-10 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0"></div>
       <div>
         <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-        <div class="text-[11px] text-slate-500">v3.2 · Schema v9</div>
+        <div class="text-[11px] text-slate-500">v3.3 · Schema v9</div>
       </div>
     </div>
     <nav class="space-y-1 flex-1" id="desktop-nav"></nav>
@@ -92,7 +92,7 @@
         <div id="mobile-app-icon" class="w-9 h-9 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0"></div>
         <div>
           <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-          <div class="text-[10px] text-slate-500">v3.2 · Schema v9</div>
+          <div class="text-[10px] text-slate-500">v3.3 · Schema v9</div>
         </div>
       </div>
       <button onclick="toggleLang()" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 shrink-0" id="mobile-lang-btn">EN / 中文</button>
@@ -178,12 +178,19 @@
         <div class="grid grid-cols-5 gap-2">
           <div class="col-span-3">
             <label class="block text-[11px] font-medium text-slate-500 mb-1" id="lbl-payment"></label>
-            <select id="input-payment" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40"></select>
+            <select id="input-payment" onchange="handlePaymentChange(this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40"></select>
           </div>
           <div class="col-span-2">
             <label class="block text-[11px] font-medium text-slate-500 mb-1" id="lbl-date"></label>
             <input id="input-date" type="date" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
           </div>
+        </div>
+
+        <!-- Inline Add New Payment Method Row -->
+        <div id="add-payment-inline" class="hidden flex items-center gap-2 p-2 rounded-xl bg-[#eef4f1] border border-[#cbdcd5]">
+          <input id="inline-payment-name" type="text" placeholder="e.g. Amex Platinum" class="flex-1 min-w-0 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmInlinePayment();}" />
+          <button type="button" onclick="confirmInlinePayment()" id="btn-inline-pay-add" class="btn-sage px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0">添加</button>
+          <button type="button" onclick="cancelInlinePayment()" id="btn-inline-pay-cancel" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 text-xs font-medium shrink-0">取消</button>
         </div>
 
         <!-- Location (with Smart Suggestion Chips) & Note -->
@@ -568,6 +575,7 @@ let mediaRecorder = null;
 let audioChunks = [];
 let isListening = false;
 let nearbySuggestions = [];
+let prevSelectedPayment = '';
 
 function t(k) { return I18N[state.lang]?.[k] ?? k; }
 function catName(c) { return state.lang === 'zh' ? c.nameZh : c.nameEn; }
@@ -765,9 +773,15 @@ function renderRecordForm() {
   curSel.value = state.currencies[prevCur] ? prevCur : 'USD';
 
   const paySel = document.getElementById('input-payment');
-  const prevPay = paySel.value;
-  paySel.innerHTML = state.payments.map(p => `<option value="${p}">${p}</option>`).join('');
-  if (state.payments.includes(prevPay)) paySel.value = prevPay;
+  const prevPay = (paySel.value && paySel.value !== '__ADD_NEW__') ? paySel.value : (prevSelectedPayment || state.payments[0]);
+  const addNewLabel = state.lang === 'zh' ? '+ 新增付款方式...' : '+ Add new...';
+  paySel.innerHTML = state.payments.map(p => `<option value="${p}">${p}</option>`).join('') +
+    `<option value="__ADD_NEW__">${addNewLabel}</option>`;
+  paySel.value = state.payments.includes(prevPay) ? prevPay : state.payments[0];
+  prevSelectedPayment = paySel.value;
+
+  document.getElementById('btn-inline-pay-add').textContent = state.lang === 'zh' ? '添加' : 'Add';
+  document.getElementById('btn-inline-pay-cancel').textContent = state.lang === 'zh' ? '取消' : 'Cancel';
 
   const dateEl = document.getElementById('input-date');
   if (!dateEl.value) dateEl.value = todayStr();
@@ -1342,6 +1356,47 @@ function addPayment() {
   state.payments.push(name);
   document.getElementById('new-payment-name').value = '';
   saveData(); renderAll();
+}
+
+function handlePaymentChange(val) {
+  if (val === '__ADD_NEW__') {
+    const row = document.getElementById('add-payment-inline');
+    const input = document.getElementById('inline-payment-name');
+    row.classList.remove('hidden');
+    input.value = '';
+    setTimeout(() => input.focus(), 50);
+  } else {
+    prevSelectedPayment = val;
+    document.getElementById('add-payment-inline').classList.add('hidden');
+  }
+}
+
+function confirmInlinePayment() {
+  const input = document.getElementById('inline-payment-name');
+  const name = input.value.trim();
+  if (!name) {
+    showToast(state.lang === 'zh' ? '请输入付款方式名称' : 'Please enter a payment method name');
+    return;
+  }
+  const existing = state.payments.find(p => p.toLowerCase() === name.toLowerCase());
+  const finalName = existing || name;
+  if (!existing) {
+    state.payments.push(name);
+    saveData();
+  }
+  prevSelectedPayment = finalName;
+  document.getElementById('add-payment-inline').classList.add('hidden');
+  input.value = '';
+  renderRecordForm();
+  document.getElementById('input-payment').value = finalName;
+  if (currentTab === 'settings') renderSettings();
+  showToast(existing ? (state.lang === 'zh' ? '已选择现有付款方式' : 'Selected existing method') : (state.lang === 'zh' ? '已添加付款方式' : 'Payment method added'));
+}
+
+function cancelInlinePayment() {
+  document.getElementById('add-payment-inline').classList.add('hidden');
+  const paySel = document.getElementById('input-payment');
+  paySel.value = state.payments.includes(prevSelectedPayment) ? prevSelectedPayment : state.payments[0];
 }
 
 function openRecurringModal(id = null) {
