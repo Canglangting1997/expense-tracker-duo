@@ -6,10 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Expense Duo" />
-  <!-- Apple Touch Icon & Favicon -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=300" />
-  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=300" />
-  <title>Expense Tracker Duo v3.0</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=320" />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=320" />
+  <title>Expense Tracker Duo v3.2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -62,6 +61,8 @@
     }
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
@@ -72,7 +73,7 @@
       <div id="sidebar-app-icon" class="w-10 h-10 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0"></div>
       <div>
         <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-        <div class="text-[11px] text-slate-500">v3.0 · Schema v9</div>
+        <div class="text-[11px] text-slate-500">v3.2 · Schema v9</div>
       </div>
     </div>
     <nav class="space-y-1 flex-1" id="desktop-nav"></nav>
@@ -82,41 +83,41 @@
     </div>
   </aside>
 
-  <!-- Main Content (Extra right padding on portrait mobile to clear iPhone Duo status pill) -->
+  <!-- Main Content (Right padding clears iPhone Duo vertical status pill) -->
   <main class="flex-1 safe-bottom max-w-4xl w-full mx-auto pl-3.5 pr-12 md:px-6 pt-3 md:pt-6">
 
-    <!-- Mobile Top Header (Language button placed on the LEFT next to title, pr-16 clears top-right capsule) -->
-    <header class="md:hidden flex items-center gap-3 mb-3 px-0.5 pr-16">
+    <!-- Mobile Top Header (Language toggle placed beside title on the left, pr-16 avoids top-right capsule) -->
+    <header class="md:hidden flex items-center gap-3 mb-2.5 px-0.5 pr-16">
       <div class="flex items-center gap-2 shrink-0">
         <div id="mobile-app-icon" class="w-9 h-9 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0"></div>
         <div>
           <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-          <div class="text-[10px] text-slate-500">v3.0 · Schema v9</div>
+          <div class="text-[10px] text-slate-500">v3.2 · Schema v9</div>
         </div>
       </div>
       <button onclick="toggleLang()" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 shrink-0" id="mobile-lang-btn">EN / 中文</button>
     </header>
 
     <!-- TAB 1: RECORD -->
-    <section id="tab-record" class="space-y-3">
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 md:p-5 space-y-3.5">
+    <section id="tab-record" class="space-y-2.5">
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3 md:p-5 space-y-2.5">
 
-        <!-- Type Switcher (Expense / Refund) -->
+        <!-- Row 1: Expense/Refund segmented toggle on the left, GPS currency badge on the right -->
         <div class="flex items-center justify-between gap-2">
-          <div class="inline-flex bg-slate-100 p-1 rounded-xl">
+          <div class="inline-flex bg-slate-100 p-1 rounded-xl shrink-0">
             <button id="mode-expense-btn" onclick="setEntryMode('expense')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition"></button>
             <button id="mode-refund-btn" onclick="setEntryMode('refund')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition"></button>
           </div>
-          <span id="gps-badge" class="text-[11px] px-2 py-1 rounded-lg bg-slate-100 text-slate-600 cursor-pointer" onclick="detectLocationAndCurrency(true)">📍 USD</span>
+          <span id="gps-badge" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 cursor-pointer shrink-0 font-medium" onclick="detectLocationAndCurrency(true)">📍 CAD</span>
         </div>
 
-        <!-- Side-by-Side AI Buttons: Scan Receipt + Voice Input (MediaRecorder) -->
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="document.getElementById('receipt-file-input').click()" class="btn-sage rounded-xl py-2.5 px-3 flex items-center justify-center gap-2 text-sm font-semibold">
+        <!-- Row 2: Side-by-Side AI Buttons: Scan Receipt + Voice Input -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="document.getElementById('receipt-file-input').click()" class="btn-sage rounded-xl py-2.5 px-3 flex items-center justify-center gap-1.5 text-sm font-semibold">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
             <span id="btn-scan-label">拍照识票</span>
           </button>
-          <button type="button" id="voice-input-btn" onclick="toggleVoiceInput()" class="btn-sage rounded-xl py-2.5 px-3 flex items-center justify-center gap-2 text-sm font-semibold">
+          <button type="button" id="voice-input-btn" onclick="toggleVoiceInput()" class="btn-sage rounded-xl py-2.5 px-3 flex items-center justify-center gap-1.5 text-sm font-semibold">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>
             <span id="btn-voice-label">语音记账</span>
           </button>
@@ -124,67 +125,83 @@
         </div>
 
         <!-- Status Hint Bar -->
-        <div id="ai-status-bar" class="hidden rounded-xl px-3 py-2 text-xs border" style="background: var(--sage-soft); border-color: var(--sage-border); color: var(--sage-bottom);"></div>
+        <div id="ai-status-bar" class="hidden rounded-xl px-3 py-1.5 text-xs border" style="background: var(--sage-soft); border-color: var(--sage-border); color: var(--sage-bottom);"></div>
 
-        <!-- Pending Receipt Thumbnail -->
-        <div id="pending-receipt-wrap" class="hidden flex items-center gap-3 p-2 rounded-xl bg-slate-50 border border-slate-200">
-          <img id="pending-receipt-img" onclick="openLightbox(this.src)" class="w-14 h-14 object-cover rounded-lg border border-slate-300 cursor-pointer" alt="receipt" />
-          <div class="flex-1 min-w-0">
-            <div class="text-xs font-medium text-slate-700" id="lbl-receipt-attached">已附加小票照片</div>
-            <div class="text-[11px] text-slate-400" id="lbl-receipt-tap">点击缩略图放大预览</div>
+        <!-- Row 3: Save Entry (Left 50%) + Receipt Attachment Slot (Right 50%) -->
+        <div class="grid grid-cols-2 gap-2.5 items-stretch">
+          <button type="button" onclick="saveTransaction()" id="btn-save"
+            class="w-full h-14 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-1.5">
+            保存记录
+          </button>
+
+          <!-- Empty Receipt Placeholder -->
+          <button type="button" id="no-receipt-slot" onclick="document.getElementById('receipt-file-input').click()"
+            class="w-full h-14 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 hover:bg-slate-100/70 transition flex items-center justify-center gap-1.5 px-2 text-slate-400">
+            <span class="text-sm leading-none">🧾</span>
+            <span class="text-[11px] font-medium truncate" id="lbl-no-receipt">暂无小票</span>
+          </button>
+
+          <!-- Attached Receipt Slot -->
+          <div id="pending-receipt-wrap" class="hidden w-full h-14 flex items-center gap-2 px-2 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
+            <img id="pending-receipt-img" onclick="openLightbox(this.src)" class="w-10 h-10 object-cover rounded-lg border border-slate-300 cursor-pointer shrink-0" alt="receipt" />
+            <div class="flex-1 min-w-0">
+              <div class="text-[11px] font-semibold text-slate-700 truncate" id="lbl-receipt-attached">小票</div>
+              <div class="text-[10px] text-slate-400 truncate" id="lbl-receipt-tap">点击放大</div>
+            </div>
+            <button type="button" onclick="clearPendingReceipt()" class="p-1 text-slate-400 hover:text-red-500 text-sm shrink-0">✕</button>
           </div>
-          <button type="button" onclick="clearPendingReceipt()" class="p-1.5 text-slate-400 hover:text-red-500 text-sm">✕</button>
         </div>
 
-        <!-- Amount + Currency -->
+        <!-- Row 4: Amount + Currency -->
         <div>
-          <label id="lbl-amount-prompt" class="block text-xs font-medium text-slate-500 mb-1"></label>
+          <label id="lbl-amount-prompt" class="block text-[11px] font-medium text-slate-500 mb-1"></label>
           <div class="flex items-stretch gap-2">
             <input id="input-amount" type="number" inputmode="decimal" step="0.01" placeholder="0.00"
-              class="flex-1 min-w-0 text-3xl font-bold tracking-tight bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
+              class="flex-1 min-w-0 text-3xl font-bold tracking-tight bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
             <select id="input-currency" class="w-24 bg-slate-50 border border-slate-200 rounded-xl px-2 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40"></select>
           </div>
         </div>
 
-        <!-- Refund Link Selector -->
-        <div id="refund-link-wrap" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5 space-y-1.5">
+        <!-- Refund Link Selector (Hidden in Expense mode) -->
+        <div id="refund-link-wrap" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-xl p-2 space-y-1">
           <label class="block text-xs font-semibold text-emerald-800" id="lbl-link-expense"></label>
-          <select id="input-linked-expense" class="w-full bg-white border border-emerald-200 rounded-lg px-2.5 py-2 text-xs focus:outline-none"></select>
+          <select id="input-linked-expense" class="w-full bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none"></select>
         </div>
 
-        <!-- Strictly 4x2 Category Grid -->
+        <!-- Single-Row Horizontally Scrollable Category Strip -->
         <div>
-          <label class="block text-xs font-medium text-slate-500 mb-1.5" id="lbl-category"></label>
-          <div id="category-grid" class="grid grid-cols-4 gap-2"></div>
-          <div id="category-more-drawer" class="hidden grid grid-cols-4 gap-2 mt-2 pt-2 border-t border-dashed border-slate-200"></div>
+          <label class="block text-[11px] font-medium text-slate-500 mb-1" id="lbl-category"></label>
+          <div id="category-grid" class="flex overflow-x-auto gap-2 snap-x no-scrollbar pb-0.5"></div>
         </div>
 
-        <!-- Payment (Left) & Date (Right) -->
-        <div class="grid grid-cols-5 gap-2.5">
+        <!-- Payment Method (Left) & Date (Right) -->
+        <div class="grid grid-cols-5 gap-2">
           <div class="col-span-3">
-            <label class="block text-xs font-medium text-slate-500 mb-1" id="lbl-payment"></label>
-            <select id="input-payment" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40"></select>
+            <label class="block text-[11px] font-medium text-slate-500 mb-1" id="lbl-payment"></label>
+            <select id="input-payment" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40"></select>
           </div>
           <div class="col-span-2">
-            <label class="block text-xs font-medium text-slate-500 mb-1" id="lbl-date"></label>
-            <input id="input-date" type="date" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
+            <label class="block text-[11px] font-medium text-slate-500 mb-1" id="lbl-date"></label>
+            <input id="input-date" type="date" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
           </div>
         </div>
 
-        <!-- Location & Note -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-xs font-medium text-slate-500 mb-1" id="lbl-location"></label>
-            <input id="input-location" type="text" placeholder="e.g. Costco / Oakville" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
+        <!-- Location (with Smart Suggestion Chips) & Note -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <label class="block text-[11px] font-medium text-slate-500" id="lbl-location"></label>
+              <button type="button" onclick="detectLocationAndCurrency(true)" class="text-[10px] text-[#3e6659] font-medium" id="btn-loc-refresh">📍 定位附近</button>
+            </div>
+            <input id="input-location" type="text" oninput="renderLocationSuggestions()" onfocus="renderLocationSuggestions()" placeholder="e.g. Costco / Oakville" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
+            <div id="location-suggestions" class="flex flex-wrap gap-1.5"></div>
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-500 mb-1" id="lbl-note"></label>
+            <label class="block text-[11px] font-medium text-slate-500 mb-1" id="lbl-note"></label>
             <input id="input-note" type="text" placeholder="..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
           </div>
         </div>
 
-        <!-- Save Button -->
-        <button type="button" onclick="saveTransaction()" id="btn-save" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-semibold text-sm shadow-sm transition"></button>
       </div>
     </section>
 
@@ -225,7 +242,7 @@
         </div>
       </div>
 
-      <!-- Full-width Recurring Expenses Card -->
+      <!-- Recurring Expenses Card -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 md:p-4 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <div>
@@ -448,7 +465,6 @@
 <script>
 const STORAGE_KEY = 'expense_tracker_duo_v1';
 const SCHEMA_VERSION = 9;
-const MAX_DIRECT_SLOTS = 8;
 const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 // Warm-brown 3D leather wallet SVG (with green banknote & gold snap button)
@@ -473,7 +489,7 @@ const DEFAULT_DATA = {
   schemaVersion: SCHEMA_VERSION,
   lang: (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en',
   apiKey: '',
-  defaultCurrency: 'USD',
+  defaultCurrency: 'CAD',
   currencies: { USD: 1, CAD: 1.40, CNY: 7.25 },
   rateUpdatedAt: null,
   rateSource: 'default',
@@ -490,8 +506,8 @@ const I18N = {
     expense: '支出', refund: '退款',
     scan: '拍照识票', voice: '语音记账', listening: '录音中…点击结束',
     amountExp: '输入你的开销', amountRef: '输入退款金额',
-    linkExpense: '关联原消费（可选）', category: '分类', more: '更多…',
-    payment: '支付方式', date: '日期', location: '地点', note: '备注', save: '保存记录',
+    linkExpense: '关联原消费（可选）', category: '分类',
+    payment: '支付方式', date: '日期', location: '地点 / 地址', note: '备注', save: '保存记录',
     month: '当月', ytd: '今年 YTD', custom: '自定义',
     kpiTotal: '总支出', kpiRefund: '总退款', kpiCount: '交易笔数',
     sumRecurring: '固定与循环开销', includeRecurring: '计入总支出', manage: '管理',
@@ -502,12 +518,12 @@ const I18N = {
     setCurrencies: '币种与汇率管理 (基准 USD=1)', refreshRates: '刷新最新汇率',
     setRecurring: '循环开销 / 固定月费', addRecurring: '+ 添加循环开销',
     setCats: '分类管理', setPayments: '支付方式管理', setBackup: '数据备份与恢复',
-    mainGrid: '主界面', inMore: '放入More', show: '显示', hide: '隐藏',
+    show: '显示', hide: '隐藏',
     editTitle: '编辑记录', del: '删除', receiptBadge: '小票',
     noData: '暂无记录', saved: '已保存', updated: '已更新', deleted: '已删除',
     recModalAdd: '添加循环开销', recModalEdit: '编辑循环开销',
     freq: { monthly: '每月', weekly: '每周', yearly: '每年' },
-    receiptAttached: '已附加小票照片', receiptTap: '点击缩略图放大预览',
+    receiptAttached: '小票', receiptTap: '点击放大', noReceipt: '暂无小票',
     allType: '全部', allCat: '全部分类'
   },
   en: {
@@ -515,8 +531,8 @@ const I18N = {
     expense: 'Expense', refund: 'Refund',
     scan: 'Scan Receipt', voice: 'Voice Input', listening: 'Recording… Tap to stop',
     amountExp: 'Input your expense', amountRef: 'Input refund amount',
-    linkExpense: 'Link original expense (optional)', category: 'Category', more: 'More…',
-    payment: 'Payment Method', date: 'Date', location: 'Location', note: 'Note', save: 'Save Entry',
+    linkExpense: 'Link original expense (optional)', category: 'Category',
+    payment: 'Payment Method', date: 'Date', location: 'Location / Address', note: 'Note', save: 'Save Entry',
     month: 'This Month', ytd: 'YTD', custom: 'Custom',
     kpiTotal: 'Total Spend', kpiRefund: 'Total Refund', kpiCount: 'Transactions',
     sumRecurring: 'Recurring / Fixed Costs', includeRecurring: 'Include in Total', manage: 'Manage',
@@ -527,12 +543,12 @@ const I18N = {
     setCurrencies: 'Currencies & Rates (Base USD=1)', refreshRates: 'Refresh Live Rates',
     setRecurring: 'Recurring Expenses', addRecurring: '+ Add Recurring',
     setCats: 'Manage Categories', setPayments: 'Payment Methods', setBackup: 'Backup & Restore',
-    mainGrid: 'Main', inMore: 'More…', show: 'Show', hide: 'Hide',
+    show: 'Show', hide: 'Hide',
     editTitle: 'Edit Entry', del: 'Delete', receiptBadge: 'Receipt',
     noData: 'No records yet', saved: 'Saved', updated: 'Updated', deleted: 'Deleted',
     recModalAdd: 'Add Recurring Expense', recModalEdit: 'Edit Recurring Expense',
     freq: { monthly: 'Monthly', weekly: 'Weekly', yearly: 'Yearly' },
-    receiptAttached: 'Receipt image attached', receiptTap: 'Tap thumbnail to preview',
+    receiptAttached: 'Receipt', receiptTap: 'Tap to view', noReceipt: 'No receipt',
     allType: 'All', allCat: 'All Categories'
   }
 };
@@ -541,7 +557,6 @@ let state = loadData();
 let currentTab = 'record';
 let entryMode = 'expense';
 let selectedCategory = 'food';
-let moreDrawerOpen = false;
 let pendingReceiptImage = null;
 let summaryPeriod = 'month';
 let showDailyTrend = false;
@@ -552,6 +567,7 @@ let editReceiptTemp = null;
 let mediaRecorder = null;
 let audioChunks = [];
 let isListening = false;
+let nearbySuggestions = [];
 
 function t(k) { return I18N[state.lang]?.[k] ?? k; }
 function catName(c) { return state.lang === 'zh' ? c.nameZh : c.nameEn; }
@@ -591,7 +607,6 @@ function migrateData(data) {
     if (c.id === 'transport') { c.id = 'transportation'; c.nameEn = 'Transportation'; }
     if (c.id === 'sports') c.icon = 'tennis-racket';
     if (c.id === 'travel') c.icon = '✈️';
-    if (typeof c.inOther !== 'boolean') c.inOther = !CORE_ORDER.includes(c.id);
     if (typeof c.hidden !== 'boolean') c.hidden = false;
   });
   d.categories.sort((a, b) => {
@@ -688,58 +703,41 @@ function populateLinkedExpenses() {
 
 function renderCategoryGrid() {
   const visible = state.categories.filter(c => !c.hidden);
-  const mainCats = visible.filter(c => !c.inOther);
-  const otherCats = visible.filter(c => c.inOther);
-
-  let direct = mainCats;
-  let overflow = [...otherCats];
-  const needsMore = overflow.length > 0 || mainCats.length > MAX_DIRECT_SLOTS;
-  if (needsMore) {
-    const slotCount = MAX_DIRECT_SLOTS - 1;
-    direct = mainCats.slice(0, slotCount);
-    overflow = [...mainCats.slice(slotCount), ...otherCats];
-  }
-
   const grid = document.getElementById('category-grid');
-  let html = direct.map(c => `
-    <button type="button" onclick="selectCategory('${c.id}')" class="cat-btn flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-xl border border-slate-200 bg-white ${selectedCategory === c.id ? 'selected' : ''}">
+  grid.innerHTML = visible.map(c => `
+    <button type="button" onclick="selectCategory('${c.id}')" class="cat-btn snap-start min-w-[72px] shrink-0 flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-xl border border-slate-200 bg-white ${selectedCategory === c.id ? 'selected' : ''}">
       <span style="color:${c.color}">${renderCatIcon(c.icon)}</span>
       <span class="text-[11px] font-medium text-slate-700 truncate w-full text-center">${catName(c)}</span>
     </button>
   `).join('');
-
-  if (needsMore) {
-    const activeInOverflow = overflow.find(c => c.id === selectedCategory);
-    html += `
-      <button type="button" onclick="toggleMoreDrawer()" class="cat-btn flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-xl border border-dashed ${activeInOverflow ? 'selected' : 'border-slate-300 bg-slate-50'}">
-        <span style="color:${activeInOverflow ? activeInOverflow.color : '#64748b'}">${activeInOverflow ? renderCatIcon(activeInOverflow.icon) : '<span class="text-xl leading-none">⋯</span>'}</span>
-        <span class="text-[11px] font-medium text-slate-600 truncate w-full text-center">${activeInOverflow ? catName(activeInOverflow) : t('more')}</span>
-      </button>
-    `;
-  }
-  grid.innerHTML = html;
-
-  const drawer = document.getElementById('category-more-drawer');
-  if (needsMore && moreDrawerOpen) {
-    drawer.classList.remove('hidden');
-    drawer.innerHTML = overflow.map(c => `
-      <button type="button" onclick="selectCategory('${c.id}', true)" class="cat-btn flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl border border-slate-200 bg-white ${selectedCategory === c.id ? 'selected' : ''}">
-        <span style="color:${c.color}">${renderCatIcon(c.icon)}</span>
-        <span class="text-[11px] font-medium text-slate-700 truncate w-full text-center">${catName(c)}</span>
-      </button>
-    `).join('');
-  } else {
-    drawer.classList.add('hidden');
-  }
 }
-function selectCategory(id, closeDrawer = false) {
+function selectCategory(id) {
   selectedCategory = id;
-  if (closeDrawer) moreDrawerOpen = false;
   renderCategoryGrid();
 }
-function toggleMoreDrawer() {
-  moreDrawerOpen = !moreDrawerOpen;
-  renderCategoryGrid();
+
+function renderLocationSuggestions() {
+  const wrap = document.getElementById('location-suggestions');
+  if (!wrap) return;
+  const q = (document.getElementById('input-location').value || '').trim().toLowerCase();
+  const historySet = [];
+  state.transactions.forEach(tx => {
+    const loc = (tx.location || '').trim();
+    if (loc && !historySet.includes(loc)) historySet.push(loc);
+  });
+  const combined = [...new Set([...nearbySuggestions, ...historySet])];
+  const filtered = q ? combined.filter(name => name.toLowerCase().includes(q)) : combined;
+  const list = filtered.slice(0, 6);
+  wrap.innerHTML = list.map(name => `
+    <button type="button" onclick="selectLocationSuggestion('${name.replace(/'/g, "\\'")}')"
+      class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-[#eef4f1] hover:text-[#2f5046] text-slate-600 transition max-w-[200px] truncate">
+      ${name}
+    </button>
+  `).join('');
+}
+function selectLocationSuggestion(name) {
+  document.getElementById('input-location').value = name;
+  renderLocationSuggestions();
 }
 
 function renderRecordForm() {
@@ -756,11 +754,13 @@ function renderRecordForm() {
   document.getElementById('btn-save').textContent = t('save');
   document.getElementById('lbl-receipt-attached').textContent = t('receiptAttached');
   document.getElementById('lbl-receipt-tap').textContent = t('receiptTap');
+  document.getElementById('lbl-no-receipt').textContent = t('noReceipt');
   document.getElementById('mode-expense-btn').textContent = t('expense');
   document.getElementById('mode-refund-btn').textContent = t('refund');
+  document.getElementById('btn-loc-refresh').textContent = state.lang === 'zh' ? '📍 定位附近' : '📍 Nearby';
 
   const curSel = document.getElementById('input-currency');
-  const prevCur = curSel.value || state.defaultCurrency || 'USD';
+  const prevCur = curSel.value || state.defaultCurrency || 'CAD';
   curSel.innerHTML = Object.keys(state.currencies).map(c => `<option value="${c}">${c}</option>`).join('');
   curSel.value = state.currencies[prevCur] ? prevCur : 'USD';
 
@@ -774,6 +774,7 @@ function renderRecordForm() {
 
   setEntryMode(entryMode);
   renderCategoryGrid();
+  renderLocationSuggestions();
 }
 
 function compressReceiptImage(file, maxWidth = 1000, quality = 0.72) {
@@ -805,6 +806,7 @@ async function handleReceiptUpload(event) {
     pendingReceiptImage = await compressReceiptImage(file);
     document.getElementById('pending-receipt-img').src = pendingReceiptImage;
     document.getElementById('pending-receipt-wrap').classList.remove('hidden');
+    document.getElementById('no-receipt-slot').classList.add('hidden');
   } catch (e) {
     setAiStatus(state.lang === 'zh' ? '图片处理失败' : 'Failed to process image', true);
     return;
@@ -819,7 +821,7 @@ async function handleReceiptUpload(event) {
   try {
     const base64Data = pendingReceiptImage.split(',')[1];
     const cats = state.categories.map(c => `${c.id}(${c.nameEn}/${c.nameZh})`).join(', ');
-    const prompt = `Extract receipt data and return ONLY raw JSON (no markdown): {"amount": number, "currency": "USD"|"CAD"|"CNY", "date": "YYYY-MM-DD", "location": "merchant name", "categoryId": one of [${cats}], "note": "short summary"}. Today is ${todayStr()}.`;
+    const prompt = `Extract receipt data and return ONLY raw JSON (no markdown): {"amount": number, "currency": "USD"|"CAD"|"CNY", "date": "YYYY-MM-DD", "location": "merchant/store name", "address": "street/city address if printed on receipt, or null", "categoryId": one of [${cats}], "note": "short summary"}. Today is ${todayStr()}.`;
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -842,7 +844,11 @@ function applyParsedToForm(p) {
   if (p.amount && !isNaN(Number(p.amount))) document.getElementById('input-amount').value = Number(p.amount).toFixed(2);
   if (p.currency && state.currencies[p.currency]) document.getElementById('input-currency').value = p.currency;
   if (p.date && /^\d{4}-\d{2}-\d{2}$/.test(p.date)) document.getElementById('input-date').value = p.date;
-  if (p.location) document.getElementById('input-location').value = p.location;
+  if (p.location || p.address) {
+    const locVal = [p.location, p.address].filter(Boolean).join(' - ');
+    document.getElementById('input-location').value = locVal;
+    renderLocationSuggestions();
+  }
   if (p.note) document.getElementById('input-note').value = p.note;
   if (p.categoryId && state.categories.some(c => c.id === p.categoryId)) {
     selectedCategory = p.categoryId;
@@ -857,6 +863,7 @@ function applyParsedToForm(p) {
 function clearPendingReceipt() {
   pendingReceiptImage = null;
   document.getElementById('pending-receipt-wrap').classList.add('hidden');
+  document.getElementById('no-receipt-slot').classList.remove('hidden');
 }
 
 async function toggleVoiceInput() {
@@ -910,7 +917,7 @@ async function toggleVoiceInput() {
           const base64Audio = reader.result.split(',')[1];
           const cats = state.categories.map(c => `${c.id}(${c.nameEn}/${c.nameZh})`).join(', ');
           const pays = state.payments.join(', ');
-          const prompt = `Listen to this spoken expense and return ONLY raw JSON (no markdown). Today is ${todayStr()}. Available currencies: ${Object.keys(state.currencies).join(',')}. Available categoryId: [${cats}]. Available payment: [${pays}]. Keys: {"amount": number|null, "currency": string|null, "date": "YYYY-MM-DD", "location": string|null, "categoryId": string|null, "payment": string|null, "note": string}. Put a brief summary of what was said in "note".`;
+          const prompt = `Listen to this spoken expense and return ONLY raw JSON (no markdown). Today is ${todayStr()}. Available currencies: ${Object.keys(state.currencies).join(',')}. Available categoryId: [${cats}]. Available payment: [${pays}]. Keys: {"amount": number|null, "currency": string|null, "date": "YYYY-MM-DD", "location": string|null, "address": string|null, "categoryId": string|null, "payment": string|null, "note": string}. Put a brief summary of what was said in "note".`;
 
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
             method: 'POST',
@@ -960,7 +967,7 @@ function saveTransaction() {
     id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
     type: entryMode,
     amount,
-    currency: document.getElementById('input-currency').value || 'USD',
+    currency: document.getElementById('input-currency').value || 'CAD',
     categoryId: selectedCategory,
     payment: document.getElementById('input-payment').value || state.payments[0],
     date: document.getElementById('input-date').value || todayStr(),
@@ -976,6 +983,7 @@ function saveTransaction() {
     document.getElementById('input-note').value = '';
     clearPendingReceipt();
     setAiStatus('');
+    renderLocationSuggestions();
     showToast(t('saved'));
   }
 }
@@ -983,7 +991,7 @@ function saveTransaction() {
 function detectLocationAndCurrency(force = false) {
   const badge = document.getElementById('gps-badge');
   if (!navigator.geolocation) return;
-  navigator.geolocation.getCurrentPosition(pos => {
+  navigator.geolocation.getCurrentPosition(async pos => {
     const { latitude, longitude } = pos.coords;
     const inCanada = latitude >= 42.9 && longitude <= -74 && longitude >= -83.5;
     const cur = inCanada && state.currencies.CAD ? 'CAD' : 'USD';
@@ -991,9 +999,25 @@ function detectLocationAndCurrency(force = false) {
     if (force || !document.getElementById('input-amount').value) {
       document.getElementById('input-currency').value = cur;
     }
+    try {
+      const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&zoom=18&addressdetails=1`);
+      const data = await res.json();
+      const addr = data?.address || {};
+      const items = [];
+      if (data?.name) items.push(data.name);
+      if (addr.road) items.push(`${addr.house_number ? addr.house_number + ' ' : ''}${addr.road}${addr.city || addr.town ? ', ' + (addr.city || addr.town) : ''}`);
+      if (addr.suburb || addr.neighbourhood) items.push(addr.suburb || addr.neighbourhood);
+      nearbySuggestions = [...new Set(items.filter(Boolean))];
+      renderLocationSuggestions();
+      if (force && nearbySuggestions.length > 0 && !document.getElementById('input-location').value) {
+        document.getElementById('input-location').value = nearbySuggestions[0];
+      }
+    } catch (e) {
+      // Graceful fallback to saved history merchants
+    }
   }, () => {
     badge.textContent = `📍 ${state.defaultCurrency}`;
-  }, { timeout: 5000 });
+  }, { timeout: 6000 });
 }
 
 async function fetchLiveRates(force = false) {
@@ -1066,7 +1090,7 @@ function renderSummary() {
     b.className = `px-3 py-1.5 rounded-lg text-xs font-semibold ${summaryPeriod === p ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500'}`;
   });
   const curSel = document.getElementById('summary-currency');
-  const repCur = curSel.value || state.defaultCurrency || 'USD';
+  const repCur = curSel.value || state.defaultCurrency || 'CAD';
   curSel.innerHTML = Object.keys(state.currencies).map(c => `<option value="${c}">${c}</option>`).join('');
   curSel.value = state.currencies[repCur] ? repCur : 'USD';
   const targetCur = curSel.value;
@@ -1262,10 +1286,7 @@ function renderSettings() {
         <span style="color:${c.color}">${renderCatIcon(c.icon)}</span>
         <span class="font-medium truncate">${catName(c)}</span>
       </div>
-      <div class="flex items-center gap-1 shrink-0">
-        <button onclick="toggleCatInOther('${c.id}')" class="px-2 py-1 rounded text-[10px] font-medium ${c.inOther ? 'bg-amber-100 text-amber-800' : 'bg-[#eef4f1] text-[#2f5046]'}">${c.inOther ? t('inMore') : t('mainGrid')}</button>
-        <button onclick="toggleCatHidden('${c.id}')" class="px-2 py-1 rounded text-[10px] bg-white border border-slate-200">${c.hidden ? t('show') : t('hide')}</button>
-      </div>
+      <button onclick="toggleCatHidden('${c.id}')" class="px-2.5 py-1 rounded text-[10px] bg-white border border-slate-200 shrink-0">${c.hidden ? t('show') : t('hide')}</button>
     </div>`).join('');
 
   document.getElementById('lbl-set-payments').textContent = t('setPayments');
@@ -1300,10 +1321,6 @@ function addCurrency() {
   document.getElementById('new-cur-rate').value = '';
   saveData(); renderAll();
 }
-function toggleCatInOther(id) {
-  const c = state.categories.find(x => x.id === id);
-  if (c) { c.inOther = !c.inOther; saveData(); renderAll(); }
-}
 function toggleCatHidden(id) {
   const c = state.categories.find(x => x.id === id);
   if (c) { c.hidden = !c.hidden; saveData(); renderAll(); }
@@ -1335,7 +1352,7 @@ function openRecurringModal(id = null) {
   document.getElementById('rec-name').value = r?.name || '';
   document.getElementById('rec-amount').value = r?.amount || '';
   document.getElementById('rec-currency').innerHTML = Object.keys(state.currencies).map(c => `<option value="${c}">${c}</option>`).join('');
-  document.getElementById('rec-currency').value = r?.currency || 'USD';
+  document.getElementById('rec-currency').value = r?.currency || 'CAD';
   document.getElementById('rec-cat').innerHTML = state.categories.map(c => `<option value="${c.id}">${catName(c)}</option>`).join('');
   document.getElementById('rec-cat').value = r?.categoryId || 'other';
   document.getElementById('rec-payment').innerHTML = state.payments.map(p => `<option value="${p}">${p}</option>`).join('');
