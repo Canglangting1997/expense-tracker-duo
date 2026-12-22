@@ -6,9 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Expense Duo" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=380" />
-  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=380" />
-  <title>Expense Tracker Duo v3.8</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=390" />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=390" />
+  <title>Expense Tracker Duo v3.9</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -73,7 +73,7 @@
       <div id="sidebar-app-icon" class="w-10 h-10 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0"></div>
       <div>
         <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-        <div class="text-[11px] text-slate-500">v3.8 · Schema v9</div>
+        <div class="text-[11px] text-slate-500">v3.9 · Schema v9</div>
       </div>
     </div>
     <nav class="space-y-1 flex-1" id="desktop-nav"></nav>
@@ -92,7 +92,7 @@
         <div id="mobile-app-icon" class="w-9 h-9 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0"></div>
         <div>
           <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-          <div class="text-[10px] text-slate-500">v3.8 · Schema v9</div>
+          <div class="text-[10px] text-slate-500">v3.9 · Schema v9</div>
         </div>
       </div>
       <button onclick="toggleLang()" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 shrink-0" id="mobile-lang-btn">EN / 中文</button>
@@ -384,7 +384,9 @@
         <div class="flex gap-2">
           <input id="setting-api-key" type="password" placeholder="AIza..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
           <button type="button" onclick="toggleApiKeyVisibility()" class="px-2.5 rounded-xl bg-slate-100 text-xs text-slate-600">👁</button>
-          <button type="button" onclick="saveApiKey()" class="btn-sage px-3.5 rounded-xl text-xs font-semibold" id="btn-save-apikey">保存</button>
+          <button type="button" id="btn-edit-apikey" onclick="requestEditApiKey()" class="hidden px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold shrink-0">修改</button>
+          <button type="button" id="btn-save-apikey" onclick="saveApiKey()" class="btn-sage px-3.5 rounded-xl text-xs font-semibold shrink-0">保存</button>
+          <button type="button" id="btn-cancel-apikey" onclick="cancelEditApiKey()" class="hidden px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold shrink-0">取消</button>
         </div>
         <div class="flex items-center justify-between text-[11px] text-slate-400">
           <span id="lbl-ai-model">Model: gemini-3.5-flash-lite</span>
@@ -394,7 +396,7 @@
 
       <!-- Footer -->
       <div class="pt-3 pb-2 text-center space-y-0.5">
-        <div class="text-xs font-medium text-slate-500">Expense Tracker Duo v3.8 · Schema v9</div>
+        <div class="text-xs font-medium text-slate-500">Expense Tracker Duo v3.9 · Schema v9</div>
         <div class="text-[11px] text-slate-400">Author: Tommy Xu</div>
       </div>
 
@@ -585,6 +587,7 @@ let nearbySuggestions = [];
 let prevSelectedPayment = '';
 let editingPaymentIndex = -1;
 let editingCatId = null;
+let isEditingApiKey = false;
 
 function t(k) { return I18N[state.lang]?.[k] ?? k; }
 function catName(c) { return state.lang === 'zh' ? c.nameZh : c.nameEn; }
@@ -1267,7 +1270,29 @@ function renderSettings() {
   document.getElementById('lbl-ai-desc').textContent = t('setAiDesc');
   document.getElementById('lbl-ai-model').textContent = `Model: ${GEMINI_MODEL}`;
   document.getElementById('btn-save-apikey').textContent = t('saveBtn');
-  document.getElementById('setting-api-key').value = state.apiKey || '';
+  document.getElementById('btn-edit-apikey').textContent = state.lang === 'zh' ? '修改' : 'Edit';
+  document.getElementById('btn-cancel-apikey').textContent = state.lang === 'zh' ? '取消' : 'Cancel';
+
+  const keyInput = document.getElementById('setting-api-key');
+  const editKeyBtn = document.getElementById('btn-edit-apikey');
+  const saveKeyBtn = document.getElementById('btn-save-apikey');
+  const cancelKeyBtn = document.getElementById('btn-cancel-apikey');
+  const isLocked = Boolean(state.apiKey) && !isEditingApiKey;
+
+  keyInput.value = state.apiKey || '';
+  keyInput.readOnly = isLocked;
+  if (isLocked) {
+    keyInput.className = 'flex-1 bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono text-slate-500 cursor-not-allowed focus:outline-none';
+    editKeyBtn.classList.remove('hidden');
+    saveKeyBtn.classList.add('hidden');
+    cancelKeyBtn.classList.add('hidden');
+  } else {
+    keyInput.className = 'flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40';
+    editKeyBtn.classList.add('hidden');
+    saveKeyBtn.classList.remove('hidden');
+    cancelKeyBtn.classList.toggle('hidden', !state.apiKey);
+  }
+
   const badge = document.getElementById('api-key-status-badge');
   if (state.apiKey) {
     badge.textContent = t('keySet');
@@ -1357,9 +1382,35 @@ function renderSettings() {
   document.getElementById('lbl-set-backup').textContent = t('setBackup');
 }
 
+function requestEditApiKey() {
+  const ok = window.confirm(
+    state.lang === 'zh'
+      ? '确定要修改现有的 Gemini API Key 吗？'
+      : 'Are you sure you want to modify the existing Gemini API Key?'
+  );
+  if (!ok) return;
+  isEditingApiKey = true;
+  renderSettings();
+  const keyInput = document.getElementById('setting-api-key');
+  if (keyInput) {
+    keyInput.focus();
+    keyInput.select();
+  }
+}
+
+function cancelEditApiKey() {
+  isEditingApiKey = false;
+  const keyInput = document.getElementById('setting-api-key');
+  if (keyInput) keyInput.value = state.apiKey || '';
+  renderSettings();
+}
+
 function saveApiKey() {
-  state.apiKey = document.getElementById('setting-api-key').value.trim();
-  saveData(); renderSettings();
+  const val = document.getElementById('setting-api-key').value.trim();
+  state.apiKey = val;
+  isEditingApiKey = false;
+  saveData();
+  renderSettings();
   showToast(state.lang === 'zh' ? 'API Key 已保存' : 'API Key saved');
 }
 function toggleApiKeyVisibility() {
