@@ -563,7 +563,8 @@ let drilldownCatId = null;
 let trendChart = null;
 let catChart = null;
 let editReceiptTemp = null;
-let recognition = null;
+let mediaRecorder = null;
+let audioChunks = [];
 let isListening = false;
 
 function t(k) { return I18N[state.lang]?.[k] ?? k; }
@@ -871,17 +872,99 @@ function clearPendingReceipt() {
   document.getElementById('pending-receipt-wrap').classList.add('hidden');
 }
 
-function toggleVoiceInput() {
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRec) {
-    setAiStatus(state.lang === 'zh' ? '当前浏览器不支持语音识别，建议使用 Safari。' : 'Speech recognition is not supported in this browser.', true);
-    return;
-  }
+async function toggleVoiceInput() {
   const btn = document.getElementById('voice-input-btn');
-  if (isListening && recognition) {
-    recognition.stop();
+  const label = document.getElementById('btn-voice-label');
+
+  // 如果正在录音，点击则停止并发送给 Gemini
+  if (isListening && mediaRecorder) {
+    mediaRecorder.stop();
     return;
   }
+
+  if (!state.apiKey) {
+    setAiStatus(state.lang === 'zh' ? '请先到「设置 → AI 识别设置」填入 Gemini API Key。' : 'Add your Gemini API Key in Settings first.', true);
+    return;
+  }
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    setAiStatus(state.lang === 'zh' ? '当前环境不支持麦克风录音。' : 'Microphone recording is not supported here.', true);
+    return;
+  }
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    // 自动匹配 iOS Safari 支持的音频格式 (通常是 audio/mp4)
+    const mimeType = MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4'
+                   : MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus'
+                   : '';
+    mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+
+    mediaRecorder.ondataavailable = e => {
+      if (e.data && e.data.size > 0) audioChunks.push(e.data);
+    };
+
+    mediaRecorder.onstop = async () => {
+      isListening = false;
+      btn.classList.remove('btn-voice-active');
+      label.textContent = t('voice');
+      stream.getTracks().forEach(track => track.stop());
+
+      const finalMime = mediaRecorder.mimeType || 'audio/mp4';
+      const blob = new Blob(audioChunks, { type: finalMime });
+      if (blob.size < 500) {
+        setAiStatus(state.lang === 'zh' ? '录音时间太短，请再试一次。' : 'Recording too short, please try again.', true);
+        return;
+      }
+
+      setAiStatus(state.lang === 'zh' ? '正在用 Gemini AI 听懂并填入…' : 'Transcribing & parsing with Gemini AI…');
+      const reader = new FileReader();
+      reader.onloadend = async () => {
+        try {
+          const base64Audio = reader.result.split(',')[1];
+          const cats = state.categories.map(c => `${c.id}(${c.nameEn}/${c.nameZh})`).join(', ');
+          const pays = state.payments.join(', ');
+          const prompt = `Listen to this spoken expense and return ONLY raw JSON (no markdown). Today is ${todayStr()}. Available currencies: ${Object.keys(state.currencies).join(',')}. Available categoryId: [${cats}]. Available payment: [${pays}]. Keys: {"amount": number|null, "currency": string|null, "date": "YYYY-MM-DD", "location": string|null, "categoryId": string|null, "payment": string|null, "note": string}. Put a brief summary of what was said in "note".`;
+
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: prompt },
+                  { inlineData: { mimeType: finalMime.split(';')[0], data: base64Audio } }
+                ]
+              }]
+            })
+          });
+          const json = await res.json();
+          if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
+          const text = json.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const parsed = JSON.parse(text.replace(/```json|```/g, '').trim());
+          applyParsedToForm(parsed);
+          setAiStatus(state.lang === 'zh' ? '✓ 语音已自动识别并填入，请核对后保存。' : '✓ Voice parsed & filled! Review and tap Save.');
+        } catch (err) {
+          setAiStatus((state.lang === 'zh' ? '语音解析失败：' : 'Voice parse failed: ') + err.message, true);
+        }
+      };
+      reader.readAsDataURL(blob);
+    };
+
+    mediaRecorder.start();
+    isListening = true;
+    btn.classList.add('btn-voice-active');
+    label.textContent = t('listening');
+    setAiStatus(state.lang === 'zh' ? '正在录音…说完再点一次按钮结束' : 'Recording… Tap button again when done');
+  } catch (err) {
+    isListening = false;
+    btn.classList.remove('btn-voice-active');
+    label.textContent = t('voice');
+    setAiStatus((state.lang === 'zh' ? '无法启动麦克风：' : 'Mic error: ') + err.message, true);
+  }
+}
+
   recognition = new SpeechRec();
   recognition.lang = state.lang === 'zh' ? 'zh-CN' : 'en-US';
   recognition.interimResults = false;
