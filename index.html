@@ -6,9 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Expense Duo" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=330" />
-  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=330" />
-  <title>Expense Tracker Duo v3.3</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=350" />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=350" />
+  <title>Expense Tracker Duo v3.5</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -73,7 +73,7 @@
       <div id="sidebar-app-icon" class="w-10 h-10 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0"></div>
       <div>
         <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-        <div class="text-[11px] text-slate-500">v3.3 · Schema v9</div>
+        <div class="text-[11px] text-slate-500">v3.5 · Schema v9</div>
       </div>
     </div>
     <nav class="space-y-1 flex-1" id="desktop-nav"></nav>
@@ -92,7 +92,7 @@
         <div id="mobile-app-icon" class="w-9 h-9 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0"></div>
         <div>
           <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-          <div class="text-[10px] text-slate-500">v3.3 · Schema v9</div>
+          <div class="text-[10px] text-slate-500">v3.5 · Schema v9</div>
         </div>
       </div>
       <button onclick="toggleLang()" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 shrink-0" id="mobile-lang-btn">EN / 中文</button>
@@ -576,6 +576,8 @@ let audioChunks = [];
 let isListening = false;
 let nearbySuggestions = [];
 let prevSelectedPayment = '';
+let editingPaymentIndex = -1;
+let editingCatId = null;
 
 function t(k) { return I18N[state.lang]?.[k] ?? k; }
 function catName(c) { return state.lang === 'zh' ? c.nameZh : c.nameEn; }
@@ -1294,21 +1296,56 @@ function renderSettings() {
     </div>`).join('') || `<div class="text-xs text-slate-400">${t('noData')}</div>`;
 
   document.getElementById('lbl-set-cats').textContent = t('setCats');
-  document.getElementById('settings-cat-list').innerHTML = state.categories.map(c => `
-    <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-      <div class="flex items-center gap-2 min-w-0">
-        <span style="color:${c.color}">${renderCatIcon(c.icon)}</span>
-        <span class="font-medium truncate">${catName(c)}</span>
-      </div>
-      <button onclick="toggleCatHidden('${c.id}')" class="px-2.5 py-1 rounded text-[10px] bg-white border border-slate-200 shrink-0">${c.hidden ? t('show') : t('hide')}</button>
-    </div>`).join('');
+  document.getElementById('settings-cat-list').innerHTML = state.categories.map(c => {
+    if (editingCatId === c.id) {
+      return `
+        <div class="flex flex-col gap-1.5 p-2 rounded-xl bg-[#eef4f1] border border-[#cbdcd5] text-xs">
+          <div class="flex items-center gap-1.5">
+            <span class="shrink-0" style="color:${c.color}">${renderCatIcon(c.icon)}</span>
+            <input id="edit-cat-zh-${c.id}" type="text" value="${(c.nameZh || '').replace(/"/g, '&quot;')}" placeholder="中文名"
+              class="flex-1 min-w-0 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();saveCategoryEdit('${c.id}');}else if(event.key==='Escape'){cancelCategoryEdit();}" />
+            <input id="edit-cat-en-${c.id}" type="text" value="${(c.nameEn || '').replace(/"/g, '&quot;')}" placeholder="English"
+              class="flex-1 min-w-0 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();saveCategoryEdit('${c.id}');}else if(event.key==='Escape'){cancelCategoryEdit();}" />
+          </div>
+          <div class="flex items-center justify-end gap-1.5">
+            <button type="button" onclick="saveCategoryEdit('${c.id}')" class="btn-sage px-2.5 py-1 rounded-md text-[11px] font-semibold">${t('saveBtn')}</button>
+            <button type="button" onclick="cancelCategoryEdit()" class="px-2 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-[11px]">${state.lang === 'zh' ? '取消' : 'Cancel'}</button>
+          </div>
+        </div>`;
+    }
+    return `
+      <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <span class="shrink-0" style="color:${c.color}">${renderCatIcon(c.icon)}</span>
+          <button type="button" onclick="startEditCategory('${c.id}')" class="font-medium truncate text-left text-slate-800 hover:text-[#2f5046] hover:underline decoration-dashed underline-offset-2" title="${state.lang === 'zh' ? '点击修改名称' : 'Tap to rename'}">${catName(c)}</button>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" onclick="toggleCatHidden('${c.id}')" class="px-2.5 py-1 rounded text-[10px] bg-white border border-slate-200 shrink-0">${c.hidden ? t('show') : t('hide')}</button>
+          ${state.categories.length > 1 ? `<button type="button" onclick="deleteCategory('${c.id}')" class="px-1.5 py-1 text-slate-400 hover:text-red-500 text-xs shrink-0" title="${t('del')}">✕</button>` : ''}
+        </div>
+      </div>`;
+  }).join('');
 
   document.getElementById('lbl-set-payments').textContent = t('setPayments');
-  document.getElementById('settings-payment-list').innerHTML = state.payments.map((p, i) => `
-    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 text-xs">
-      <span>${p}</span>
-      ${state.payments.length > 1 ? `<button onclick="state.payments.splice(${i},1);saveData();renderAll();" class="text-slate-400 hover:text-red-500">✕</button>` : ''}
-    </div>`).join('');
+  document.getElementById('settings-payment-list').innerHTML = state.payments.map((p, i) => {
+    if (editingPaymentIndex === i) {
+      return `
+        <div class="flex items-center gap-1.5 p-1.5 rounded-lg bg-[#eef4f1] border border-[#cbdcd5] text-xs">
+          <input id="edit-payment-input-${i}" type="text" value="${p.replace(/"/g, '&quot;')}"
+            class="flex-1 min-w-0 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();savePaymentEdit(${i});}else if(event.key==='Escape'){cancelPaymentEdit();}" />
+          <button type="button" onclick="savePaymentEdit(${i})" class="btn-sage px-2.5 py-1 rounded-md text-[11px] font-semibold shrink-0">${t('saveBtn')}</button>
+          <button type="button" onclick="cancelPaymentEdit()" class="px-2 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-[11px] shrink-0">${state.lang === 'zh' ? '取消' : 'Cancel'}</button>
+        </div>`;
+    }
+    return `
+      <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 text-xs">
+        <button type="button" onclick="startEditPayment(${i})" class="truncate font-medium text-left text-slate-700 hover:text-[#2f5046] hover:underline decoration-dashed underline-offset-2 flex-1" title="${state.lang === 'zh' ? '点击修改名称' : 'Tap to rename'}">${p}</button>
+        ${state.payments.length > 1 ? `<button type="button" onclick="deletePayment(${i})" class="px-1.5 py-0.5 text-slate-400 hover:text-red-500 text-xs shrink-0" title="${t('del')}">✕</button>` : ''}
+      </div>`;
+  }).join('');
 
   document.getElementById('lbl-set-backup').textContent = t('setBackup');
 }
@@ -1350,12 +1387,141 @@ function addCategory() {
   document.getElementById('new-cat-en').value = '';
   saveData(); renderAll();
 }
+
+function startEditCategory(id) {
+  editingCatId = id;
+  renderSettings();
+  const focusEl = document.getElementById(state.lang === 'zh' ? `edit-cat-zh-${id}` : `edit-cat-en-${id}`);
+  if (focusEl) {
+    focusEl.focus();
+    focusEl.select();
+  }
+}
+
+function cancelCategoryEdit() {
+  editingCatId = null;
+  renderSettings();
+}
+
+function saveCategoryEdit(id) {
+  const c = state.categories.find(x => x.id === id);
+  if (!c) return;
+  const zhInput = document.getElementById(`edit-cat-zh-${id}`);
+  const enInput = document.getElementById(`edit-cat-en-${id}`);
+  const newZh = (zhInput?.value || '').trim();
+  const newEn = (enInput?.value || '').trim();
+  if (!newZh && !newEn) {
+    showToast(state.lang === 'zh' ? '分类名称不能为空' : 'Category name cannot be empty');
+    return;
+  }
+  c.nameZh = newZh || newEn;
+  c.nameEn = newEn || newZh;
+  editingCatId = null;
+  saveData();
+  renderAll();
+  showToast(t('updated'));
+}
+
+function deleteCategory(id) {
+  if (state.categories.length <= 1) return;
+  const c = state.categories.find(x => x.id === id);
+  if (!c) return;
+  const ok = window.confirm(
+    state.lang === 'zh'
+      ? `确定要删除分类「${catName(c)}」吗？`
+      : `Delete category "${catName(c)}"?`
+  );
+  if (!ok) return;
+  state.categories = state.categories.filter(x => x.id !== id);
+  if (editingCatId === id) editingCatId = null;
+  if (selectedCategory === id) selectedCategory = state.categories[0].id;
+  if (drilldownCatId === id) drilldownCatId = null;
+  saveData();
+  renderAll();
+  showToast(t('deleted'));
+}
+
 function addPayment() {
   const name = document.getElementById('new-payment-name').value.trim();
   if (!name || state.payments.includes(name)) return;
   state.payments.push(name);
   document.getElementById('new-payment-name').value = '';
   saveData(); renderAll();
+}
+
+function startEditPayment(index) {
+  editingPaymentIndex = index;
+  renderSettings();
+  const input = document.getElementById(`edit-payment-input-${index}`);
+  if (input) {
+    input.focus();
+    input.select();
+  }
+}
+
+function cancelPaymentEdit() {
+  editingPaymentIndex = -1;
+  renderSettings();
+}
+
+function savePaymentEdit(index) {
+  const input = document.getElementById(`edit-payment-input-${index}`);
+  if (!input) return;
+  const newName = input.value.trim();
+  const oldName = state.payments[index];
+
+  if (!newName) {
+    showToast(state.lang === 'zh' ? '付款方式名称不能为空' : 'Payment method name cannot be empty');
+    return;
+  }
+  if (newName === oldName) {
+    editingPaymentIndex = -1;
+    renderSettings();
+    return;
+  }
+  const duplicate = state.payments.some((p, i) => i !== index && p.toLowerCase() === newName.toLowerCase());
+  if (duplicate) {
+    showToast(state.lang === 'zh' ? '已存在同名付款方式' : 'Payment method already exists');
+    return;
+  }
+
+  state.payments[index] = newName;
+  if (prevSelectedPayment === oldName) prevSelectedPayment = newName;
+
+  let txCount = 0;
+  state.transactions.forEach(tx => {
+    if (tx.payment === oldName) {
+      tx.payment = newName;
+      txCount++;
+    }
+  });
+
+  let recCount = 0;
+  state.recurringExpenses.forEach(r => {
+    if (r.payment === oldName) {
+      r.payment = newName;
+      recCount++;
+    }
+  });
+
+  editingPaymentIndex = -1;
+  saveData();
+  renderAll();
+  const totalUpdated = txCount + recCount;
+  showToast(
+    state.lang === 'zh'
+      ? `已重命名为「${newName}」，同步更新了 ${totalUpdated} 条记录`
+      : `Renamed to "${newName}" · updated ${totalUpdated} record${totalUpdated === 1 ? '' : 's'}`
+  );
+}
+
+function deletePayment(index) {
+  if (state.payments.length <= 1) return;
+  state.payments.splice(index, 1);
+  if (editingPaymentIndex === index) editingPaymentIndex = -1;
+  else if (editingPaymentIndex > index) editingPaymentIndex--;
+  saveData();
+  renderAll();
 }
 
 function handlePaymentChange(val) {
