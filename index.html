@@ -6,9 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Expense Duo" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=350" />
-  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=350" />
-  <title>Expense Tracker Duo v3.5</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=380" />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=380" />
+  <title>Expense Tracker Duo v3.8</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -73,7 +73,7 @@
       <div id="sidebar-app-icon" class="w-10 h-10 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0"></div>
       <div>
         <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-        <div class="text-[11px] text-slate-500">v3.5 · Schema v9</div>
+        <div class="text-[11px] text-slate-500">v3.8 · Schema v9</div>
       </div>
     </div>
     <nav class="space-y-1 flex-1" id="desktop-nav"></nav>
@@ -92,7 +92,7 @@
         <div id="mobile-app-icon" class="w-9 h-9 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0"></div>
         <div>
           <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-          <div class="text-[10px] text-slate-500">v3.5 · Schema v9</div>
+          <div class="text-[10px] text-slate-500">v3.8 · Schema v9</div>
         </div>
       </div>
       <button onclick="toggleLang()" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 shrink-0" id="mobile-lang-btn">EN / 中文</button>
@@ -315,50 +315,6 @@
     <!-- TAB 4: SETTINGS -->
     <section id="tab-settings" class="hidden space-y-3">
 
-      <!-- Gemini AI API Key Settings Card (AT VERY TOP) -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h3 class="text-sm font-semibold" id="lbl-ai-settings">AI 识别设置 (Gemini API Key)</h3>
-            <p class="text-[11px] text-slate-500 mt-0.5" id="lbl-ai-desc">仅保存在手机本地浏览器，用于拍照识票与语音记账自动解析。</p>
-          </div>
-          <span id="api-key-status-badge" class="text-[10px] px-2 py-0.5 rounded-full font-semibold shrink-0"></span>
-        </div>
-        <div class="flex gap-2">
-          <input id="setting-api-key" type="password" placeholder="AIza..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
-          <button type="button" onclick="toggleApiKeyVisibility()" class="px-2.5 rounded-xl bg-slate-100 text-xs text-slate-600" title="Show/Hide">👁</button>
-          <button type="button" onclick="saveApiKey()" class="btn-sage px-3.5 rounded-xl text-xs font-semibold" id="btn-save-apikey">保存</button>
-        </div>
-        <div class="flex items-center justify-between text-[11px] text-slate-400">
-          <span id="lbl-ai-model">Model: gemini-3.5-flash-lite</span>
-          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[#3e6659] underline">获取免费 API Key ↗</a>
-        </div>
-      </div>
-
-      <!-- Currencies & Live Rates -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-semibold" id="lbl-set-currencies"></h3>
-          <button onclick="fetchLiveRates(true)" class="text-xs px-2.5 py-1.5 rounded-lg bg-[#eef4f1] text-[#2f5046] font-semibold" id="btn-refresh-rates"></button>
-        </div>
-        <div class="text-[11px] text-slate-400" id="settings-rate-updated"></div>
-        <div id="settings-currency-list" class="space-y-2"></div>
-        <div class="flex gap-2 pt-1">
-          <input id="new-cur-code" type="text" placeholder="EUR" maxlength="5" class="w-20 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs uppercase" />
-          <input id="new-cur-rate" type="number" step="0.0001" placeholder="Rate vs USD" class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
-          <button onclick="addCurrency()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">+</button>
-        </div>
-      </div>
-
-      <!-- Recurring Expenses -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-semibold" id="lbl-set-recurring"></h3>
-          <button onclick="openRecurringModal()" class="btn-sage text-xs px-3 py-1.5 rounded-lg font-semibold" id="btn-add-recurring"></button>
-        </div>
-        <div id="settings-recurring-list" class="space-y-2"></div>
-      </div>
-
       <!-- Categories Management -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
         <h3 class="text-sm font-semibold" id="lbl-set-cats"></h3>
@@ -381,6 +337,30 @@
         </div>
       </div>
 
+      <!-- Recurring Expenses -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold" id="lbl-set-recurring"></h3>
+          <button onclick="openRecurringModal()" class="btn-sage text-xs px-3 py-1.5 rounded-lg font-semibold" id="btn-add-recurring"></button>
+        </div>
+        <div id="settings-recurring-list" class="space-y-2"></div>
+      </div>
+
+      <!-- Currencies -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold" id="lbl-set-currencies"></h3>
+          <button onclick="fetchLiveRates(true)" class="text-xs px-2.5 py-1.5 rounded-lg bg-[#eef4f1] text-[#2f5046] font-semibold" id="btn-refresh-rates"></button>
+        </div>
+        <div class="text-[11px] text-slate-400" id="settings-rate-updated"></div>
+        <div id="settings-currency-list" class="space-y-2"></div>
+        <div class="flex gap-2 pt-1">
+          <input id="new-cur-code" type="text" placeholder="EUR" maxlength="5" class="w-20 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs uppercase" />
+          <input id="new-cur-rate" type="number" step="0.0001" placeholder="Rate vs USD" class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
+          <button onclick="addCurrency()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">+</button>
+        </div>
+      </div>
+
       <!-- Backup & Restore -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-2.5">
         <h3 class="text-sm font-semibold" id="lbl-set-backup"></h3>
@@ -391,6 +371,33 @@
           <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importJSON(event)" />
         </div>
       </div>
+
+      <!-- Gemini AI API Key Settings -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-semibold" id="lbl-ai-settings">AI 识别设置 (Gemini API Key)</h3>
+            <p class="text-[11px] text-slate-500 mt-0.5" id="lbl-ai-desc">仅保存在手机本地浏览器，用于拍照识票与语音记账自动解析。</p>
+          </div>
+          <span id="api-key-status-badge" class="text-[10px] px-2 py-0.5 rounded-full font-semibold"></span>
+        </div>
+        <div class="flex gap-2">
+          <input id="setting-api-key" type="password" placeholder="AIza..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
+          <button type="button" onclick="toggleApiKeyVisibility()" class="px-2.5 rounded-xl bg-slate-100 text-xs text-slate-600">👁</button>
+          <button type="button" onclick="saveApiKey()" class="btn-sage px-3.5 rounded-xl text-xs font-semibold" id="btn-save-apikey">保存</button>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-slate-400">
+          <span id="lbl-ai-model">Model: gemini-3.5-flash-lite</span>
+          <a href="https://aistudio.google.com/apikey" target="_blank" class="text-[#3e6659] underline">获取免费 API Key ↗</a>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="pt-3 pb-2 text-center space-y-0.5">
+        <div class="text-xs font-medium text-slate-500">Expense Tracker Duo v3.8 · Schema v9</div>
+        <div class="text-[11px] text-slate-400">Author: Tommy Xu</div>
+      </div>
+
     </section>
   </main>
 
