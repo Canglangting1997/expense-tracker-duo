@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Expense Duo" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=420" />
-  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=420" />
-  <title>Expense Tracker Duo v4.2</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=430" />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=430" />
+  <title>Expense Tracker Duo v4.3</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -64,6 +64,11 @@
     }
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input, select, textarea {
+      box-sizing: border-box;
+      max-width: 100%;
+      min-width: 0;
+    }
     input[type="date"] {
       box-sizing: border-box;
       width: 100%;
@@ -72,6 +77,25 @@
       -webkit-appearance: none;
       appearance: none;
       -webkit-min-logical-width: 100%;
+    }
+    .drag-handle {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .drag-handle:active { cursor: grabbing; }
+    .drag-item {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+    .drag-item.is-dragging {
+      opacity: 0.92;
+      background: #eef4f1 !important;
+      border-color: #3e6659 !important;
+      box-shadow: 0 8px 20px rgba(47, 80, 70, 0.18);
+      position: relative;
+      z-index: 20;
+      transition: none;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -85,7 +109,7 @@
       <div id="sidebar-app-icon" class="w-10 h-10 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0"></div>
       <div>
         <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-        <div class="text-[11px] text-slate-500">v4.2 · Schema v9</div>
+        <div class="text-[11px] text-slate-500">v4.3 · Schema v9</div>
       </div>
     </div>
     <nav class="space-y-1 flex-1" id="desktop-nav"></nav>
@@ -96,7 +120,7 @@
   </aside>
 
   <!-- Main Content (Right padding clears iPhone Duo vertical status pill) -->
-  <main class="flex-1 safe-bottom max-w-4xl w-full mx-auto pl-3.5 pr-12 md:px-6 pt-3 md:pt-6">
+  <main class="flex-1 safe-bottom max-w-4xl w-full min-w-0 overflow-x-hidden mx-auto pl-3.5 pr-12 md:px-6 pt-3 md:pt-6">
 
     <!-- Mobile Top Header (Language toggle placed beside title on the left, pr-12 avoids top-right capsule) -->
     <header class="md:hidden flex items-center gap-3 mb-2.5 px-0.5 pr-12">
@@ -104,15 +128,15 @@
         <div id="mobile-app-icon" class="w-9 h-9 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0"></div>
         <div>
           <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-          <div class="text-[10px] text-slate-500">v4.2 · Schema v9</div>
+          <div class="text-[10px] text-slate-500">v4.3 · Schema v9</div>
         </div>
       </div>
       <button onclick="toggleLang()" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 shrink-0" id="mobile-lang-btn">EN / 中文</button>
     </header>
 
     <!-- TAB 1: RECORD -->
-    <section id="tab-record" class="space-y-2.5">
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3 md:p-5 space-y-2.5">
+    <section id="tab-record" class="space-y-2.5 min-w-0">
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3 md:p-5 space-y-2.5 overflow-x-hidden">
 
         <!-- Row 1: Expense/Refund segmented toggle on the left, GPS currency badge on the right -->
         <div class="flex items-center justify-between gap-2">
@@ -325,14 +349,14 @@
     </section>
 
     <!-- TAB 4: SETTINGS (Exact order requested) -->
-    <section id="tab-settings" class="hidden space-y-3">
+    <section id="tab-settings" class="hidden space-y-3 min-w-0">
 
       <!-- 1. Categories Management -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3 overflow-x-hidden">
         <h3 class="text-sm font-semibold" id="lbl-set-cats"></h3>
         <div id="settings-cat-list" class="space-y-2"></div>
-        <div class="flex gap-2 pt-1">
-          <input id="new-cat-icon" type="text" placeholder="🎯" class="w-12 text-center bg-slate-50 border border-slate-200 rounded-lg px-1 py-1.5 text-sm" />
+        <div class="flex gap-2 pt-1 min-w-0">
+          <input id="new-cat-icon" type="text" placeholder="🎯" class="w-12 shrink-0 text-center bg-slate-50 border border-slate-200 rounded-lg px-1 py-1.5 text-sm" />
           <input id="new-cat-zh" type="text" placeholder="中文名" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
           <input id="new-cat-en" type="text" placeholder="English" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
           <button onclick="addCategory()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold shrink-0">+</button>
@@ -340,41 +364,41 @@
       </div>
 
       <!-- 2. Payment Methods -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3 overflow-x-hidden">
         <h3 class="text-sm font-semibold" id="lbl-set-payments"></h3>
         <div id="settings-payment-list" class="space-y-1.5"></div>
-        <div class="flex gap-2 pt-1">
+        <div class="flex gap-2 pt-1 min-w-0">
           <input id="new-payment-name" type="text" placeholder="e.g. Chase Sapphire" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs" />
           <button onclick="addPayment()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold shrink-0">+</button>
         </div>
       </div>
 
       <!-- 3. Recurring Expenses -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
-        <div class="flex items-center justify-between">
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3 overflow-x-hidden">
+        <div class="flex items-center justify-between gap-2">
           <h3 class="text-sm font-semibold" id="lbl-set-recurring"></h3>
-          <button onclick="openRecurringModal()" class="btn-sage text-xs px-3 py-1.5 rounded-lg font-semibold" id="btn-add-recurring"></button>
+          <button onclick="openRecurringModal()" class="btn-sage text-xs px-3 py-1.5 rounded-lg font-semibold shrink-0" id="btn-add-recurring"></button>
         </div>
         <div id="settings-recurring-list" class="space-y-2"></div>
       </div>
 
       <!-- 4. Currencies & Rates -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
-        <div class="flex items-center justify-between">
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3 overflow-x-hidden">
+        <div class="flex items-center justify-between gap-2">
           <h3 class="text-sm font-semibold" id="lbl-set-currencies"></h3>
-          <button onclick="fetchLiveRates(true)" class="text-xs px-2.5 py-1.5 rounded-lg bg-[#eef4f1] text-[#2f5046] font-semibold" id="btn-refresh-rates"></button>
+          <button onclick="fetchLiveRates(true)" class="text-xs px-2.5 py-1.5 rounded-lg bg-[#eef4f1] text-[#2f5046] font-semibold shrink-0" id="btn-refresh-rates"></button>
         </div>
         <div class="text-[11px] text-slate-400" id="settings-rate-updated"></div>
         <div id="settings-currency-list" class="space-y-2"></div>
-        <div class="flex gap-2 pt-1">
-          <input id="new-cur-code" type="text" placeholder="EUR" maxlength="5" class="w-20 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs uppercase" />
+        <div class="flex gap-2 pt-1 min-w-0">
+          <input id="new-cur-code" type="text" placeholder="EUR" maxlength="5" class="w-20 shrink-0 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs uppercase" />
           <input id="new-cur-rate" type="number" step="0.0001" placeholder="Rate vs USD" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
           <button onclick="addCurrency()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold shrink-0">+</button>
         </div>
       </div>
 
       <!-- 5. Backup & Restore -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-2.5">
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-2.5 overflow-x-hidden">
         <h3 class="text-sm font-semibold" id="lbl-set-backup"></h3>
         <div class="grid grid-cols-3 gap-2">
           <button onclick="exportJSON()" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">JSON ↓</button>
@@ -385,15 +409,15 @@
       </div>
 
       <!-- 6. AI Settings (Gemini API Key with Edit Protection) -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <div>
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-2.5 overflow-x-hidden">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
             <h3 class="text-sm font-semibold" id="lbl-ai-settings">AI 识别设置 (Gemini API Key)</h3>
             <p class="text-[11px] text-slate-500 mt-0.5" id="lbl-ai-desc">仅保存在手机本地浏览器，用于拍照识票与语音记账自动解析。</p>
           </div>
-          <span id="api-key-status-badge" class="text-[10px] px-2 py-0.5 rounded-full font-semibold"></span>
+          <span id="api-key-status-badge" class="text-[10px] px-2 py-0.5 rounded-full font-semibold shrink-0"></span>
         </div>
-        <div class="flex gap-2">
+        <div class="flex gap-2 min-w-0">
           <input id="setting-api-key" type="password" placeholder="AIza..." class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
           <button type="button" onclick="toggleApiKeyVisibility()" class="px-2.5 rounded-xl bg-slate-100 text-xs text-slate-600 shrink-0">👁</button>
           <button type="button" id="btn-edit-apikey" onclick="requestEditApiKey()" class="hidden px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold shrink-0">修改</button>
@@ -408,7 +432,7 @@
 
       <!-- 7. Footer -->
       <div class="pt-3 pb-2 text-center space-y-0.5">
-        <div class="text-xs font-medium text-slate-500">Expense Tracker Duo v4.2 · Schema v9</div>
+        <div class="text-xs font-medium text-slate-500">Expense Tracker Duo v4.3 · Schema v9</div>
         <div class="text-[11px] text-slate-400">Author: Tommy Xu</div>
       </div>
 
@@ -1293,12 +1317,10 @@ function renderSettings() {
   // 1. Categories Management
   document.getElementById('lbl-set-cats').textContent = t('setCats');
   document.getElementById('settings-cat-list').innerHTML = state.categories.map((c, idx) => {
-    const isFirst = idx === 0;
-    const isLast = idx === state.categories.length - 1;
     if (editingCatId === c.id) {
       return `
         <div class="flex flex-col gap-1.5 p-2 rounded-xl bg-[#eef4f1] border border-[#cbdcd5] text-xs">
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 min-w-0">
             <span class="shrink-0" style="color:${c.color}">${renderCatIcon(c.icon)}</span>
             <input id="edit-cat-zh-${c.id}" type="text" value="${(c.nameZh || '').replace(/"/g, '&quot;')}" placeholder="中文名"
               class="flex-1 min-w-0 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40"
@@ -1314,16 +1336,15 @@ function renderSettings() {
         </div>`;
     }
     return `
-      <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+      <div class="drag-item flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs" data-drag-idx="${idx}">
         <div class="flex items-center gap-2 min-w-0 flex-1">
           <span class="shrink-0" style="color:${c.color}">${renderCatIcon(c.icon)}</span>
           <button type="button" onclick="startEditCategory('${c.id}')" class="font-medium truncate text-left text-slate-800 hover:text-[#2f5046] hover:underline decoration-dashed underline-offset-2" title="${state.lang === 'zh' ? '点击修改名称' : 'Tap to rename'}">${catName(c)}</button>
         </div>
-        <div class="flex items-center gap-1 shrink-0">
-          <button type="button" onclick="moveCategory(${idx}, -1)" ${isFirst ? 'disabled' : ''} class="px-1.5 py-1 rounded text-[11px] bg-white border border-slate-200 ${isFirst ? 'opacity-30 cursor-not-allowed' : 'hover:bg-slate-100 text-slate-600'}" title="${state.lang === 'zh' ? '上移' : 'Move up'}">↑</button>
-          <button type="button" onclick="moveCategory(${idx}, 1)" ${isLast ? 'disabled' : ''} class="px-1.5 py-1 rounded text-[11px] bg-white border border-slate-200 ${isLast ? 'opacity-30 cursor-not-allowed' : 'hover:bg-slate-100 text-slate-600'}" title="${state.lang === 'zh' ? '下移' : 'Move down'}">↓</button>
-          <button type="button" onclick="toggleCatHidden('${c.id}')" class="px-2.5 py-1 rounded text-[10px] bg-white border border-slate-200 shrink-0">${c.hidden ? t('show') : t('hide')}</button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="toggleCatHidden('${c.id}')" class="px-2 py-1 rounded text-[10px] bg-white border border-slate-200 shrink-0">${c.hidden ? t('show') : t('hide')}</button>
           ${state.categories.length > 1 ? `<button type="button" onclick="deleteCategory('${c.id}')" class="px-1.5 py-1 text-slate-400 hover:text-red-500 text-xs shrink-0" title="${t('del')}">✕</button>` : ''}
+          <span class="drag-handle px-1.5 py-0.5 text-slate-400 hover:text-slate-600 text-base leading-none shrink-0" aria-label="Drag to reorder" title="${state.lang === 'zh' ? '按住上下拖动排序' : 'Drag to reorder'}">≡</span>
         </div>
       </div>`;
   }).join('');
@@ -1331,11 +1352,9 @@ function renderSettings() {
   // 2. Payment Methods
   document.getElementById('lbl-set-payments').textContent = t('setPayments');
   document.getElementById('settings-payment-list').innerHTML = state.payments.map((p, i) => {
-    const isFirst = i === 0;
-    const isLast = i === state.payments.length - 1;
     if (editingPaymentIndex === i) {
       return `
-        <div class="flex items-center gap-1.5 p-1.5 rounded-lg bg-[#eef4f1] border border-[#cbdcd5] text-xs">
+        <div class="flex items-center gap-1.5 p-1.5 rounded-lg bg-[#eef4f1] border border-[#cbdcd5] text-xs min-w-0">
           <input id="edit-payment-input-${i}" type="text" value="${p.replace(/"/g, '&quot;')}"
             class="flex-1 min-w-0 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40"
             onkeydown="if(event.key==='Enter'){event.preventDefault();savePaymentEdit(${i});}else if(event.key==='Escape'){cancelPaymentEdit();}" />
@@ -1344,12 +1363,17 @@ function renderSettings() {
         </div>`;
     }
     return `
-      <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 text-xs">
-        <button type="button" onclick="startEditPayment(${i})" class="truncate font-medium text-left text-slate-700 hover:text-[#2f5046] hover:underline decoration-dashed underline-offset-2 flex-1" title="${state.lang === 'zh' ? '点击修改名称' : 'Tap to rename'}">${p}</button>
-        <div class="flex items-center gap-1 shrink-0">
-          <button type="button" onclick="movePayment(${i}, -1)" ${isFirst ? 'disabled' : ''} class="px-1.5 py-0.5 rounded text-[11px] bg-white border border-slate-200 ${isFirst ? 'opacity-30 cursor-not-allowed' : 'hover:bg-slate-100 text-slate-600'}" title="${state.lang === 'zh' ? '上移' : 'Move up'}">↑</button>
-          <button type="button" onclick="movePayment(${i}, 1)" ${isLast ? 'disabled' : ''} class="px-1.5 py-0.5 rounded text-[11px] bg-white border border-slate-200 ${isLast ? 'opacity-30 cursor-not-allowed' : 'hover:bg-slate-100 text-slate-600'}" title="${state.lang === 'zh' ? '下移' : 'Move down'}">↓</button>
+      <div class="drag-item flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/60 text-xs" data-drag-idx="${i}">
+        <button type="button" onclick="startEditPayment(${i})" class="truncate font-medium text-left text-slate-700 hover:text-[#2f5046] hover:underline decoration-dashed underline-offset-2 flex-1 min-w-0" title="${state.lang === 'zh' ? '点击修改名称' : 'Tap to rename'}">${p}</button>
+        <div class="flex items-center gap-1.5 shrink-0">
           ${state.payments.length > 1 ? `<button type="button" onclick="deletePayment(${i})" class="px-1.5 py-0.5 text-slate-400 hover:text-red-500 text-xs shrink-0" title="${t('del')}">✕</button>` : ''}
+          <span class="drag-handle px-1.5 py-0.5 text-slate-400 hover:text-slate-600 text-base leading-none shrink-0" aria-label="Drag to reorder" title="${state.lang === 'zh' ? '按住上下拖动排序' : 'Drag to reorder'}">≡</span>
+        </div>
+      </div>`;
+  }).join('');
+
+  initDragReorder('settings-cat-list', state.categories);
+  initDragReorder('settings-payment-list', state.payments);
         </div>
       </div>`;
   }).join('');
@@ -1474,22 +1498,72 @@ function toggleCatHidden(id) {
   const c = state.categories.find(x => x.id === id);
   if (c) { c.hidden = !c.hidden; saveData(); renderAll(); }
 }
-function moveCategory(index, delta) {
-  const target = index + delta;
-  if (target < 0 || target >= state.categories.length) return;
-  const arr = state.categories;
-  [arr[index], arr[target]] = [arr[target], arr[index]];
-  saveData();
-  renderAll();
+
+function initDragReorder(containerId, arr) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const handles = container.querySelectorAll('.drag-handle');
+  handles.forEach(handle => {
+    handle.addEventListener('pointerdown', (e) => {
+      const itemEl = handle.closest('.drag-item');
+      if (!itemEl) return;
+      e.preventDefault();
+      handle.setPointerCapture(e.pointerId);
+
+      const startIndex = Array.from(container.querySelectorAll('.drag-item')).indexOf(itemEl);
+      if (startIndex < 0) return;
+      let currentIndex = startIndex;
+      const startY = e.clientY;
+      itemEl.classList.add('is-dragging');
+
+      const onMove = (ev) => {
+        const items = Array.from(container.querySelectorAll('.drag-item'));
+        const itemRect = itemEl.getBoundingClientRect();
+        const dy = ev.clientY - startY;
+        itemEl.style.transform = `translateY(${dy}px)`;
+
+        const midY = ev.clientY;
+        for (let i = 0; i < items.length; i++) {
+          const other = items[i];
+          if (other === itemEl) continue;
+          const r = other.getBoundingClientRect();
+          if (midY > r.top && midY < r.bottom) {
+            if (i > currentIndex) {
+              container.insertBefore(itemEl, other.nextSibling);
+            } else {
+              container.insertBefore(itemEl, other);
+            }
+            const [moved] = arr.splice(currentIndex, 1);
+            arr.splice(i, 0, moved);
+            currentIndex = i;
+            itemEl.style.transform = '';
+            break;
+          }
+        }
+      };
+
+      const onUp = (ev) => {
+        handle.releasePointerCapture(ev.pointerId);
+        handle.removeEventListener('pointermove', onMove);
+        handle.removeEventListener('pointerup', onUp);
+        handle.removeEventListener('pointercancel', onUp);
+        itemEl.classList.remove('is-dragging');
+        itemEl.style.transform = '';
+        if (currentIndex !== startIndex) {
+          saveData();
+          renderAll();
+        } else {
+          renderSettings();
+        }
+      };
+
+      handle.addEventListener('pointermove', onMove);
+      handle.addEventListener('pointerup', onUp);
+      handle.addEventListener('pointercancel', onUp);
+    });
+  });
 }
-function movePayment(index, delta) {
-  const target = index + delta;
-  if (target < 0 || target >= state.payments.length) return;
-  const arr = state.payments;
-  [arr[index], arr[target]] = [arr[target], arr[index]];
-  saveData();
-  renderAll();
-}
+
 function addCategory() {
   const icon = document.getElementById('new-cat-icon').value.trim() || '🏷️';
   const nameZh = document.getElementById('new-cat-zh').value.trim();
