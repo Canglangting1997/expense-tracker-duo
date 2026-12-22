@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Expense Duo" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=390" />
-  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=390" />
-  <title>Expense Tracker Duo v3.9</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=420" />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=420" />
+  <title>Expense Tracker Duo v4.2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -61,6 +64,15 @@
     }
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="date"] {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-min-logical-width: 100%;
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -73,12 +85,12 @@
       <div id="sidebar-app-icon" class="w-10 h-10 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0"></div>
       <div>
         <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-        <div class="text-[11px] text-slate-500">v3.9 · Schema v9</div>
+        <div class="text-[11px] text-slate-500">v4.2 · Schema v9</div>
       </div>
     </div>
     <nav class="space-y-1 flex-1" id="desktop-nav"></nav>
     <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between">
-      <span id="sidebar-default-cur">Default: USD</span>
+      <span id="sidebar-default-cur">Default: CAD</span>
       <button onclick="toggleLang()" class="px-2 py-1 rounded bg-slate-100 text-slate-600 font-medium hover:bg-slate-200" id="sidebar-lang-btn">EN / 中文</button>
     </div>
   </aside>
@@ -86,13 +98,13 @@
   <!-- Main Content (Right padding clears iPhone Duo vertical status pill) -->
   <main class="flex-1 safe-bottom max-w-4xl w-full mx-auto pl-3.5 pr-12 md:px-6 pt-3 md:pt-6">
 
-    <!-- Mobile Top Header (Language toggle placed beside title on the left, pr-16 avoids top-right capsule) -->
-    <header class="md:hidden flex items-center gap-3 mb-2.5 px-0.5 pr-16">
+    <!-- Mobile Top Header (Language toggle placed beside title on the left, pr-12 avoids top-right capsule) -->
+    <header class="md:hidden flex items-center gap-3 mb-2.5 px-0.5 pr-12">
       <div class="flex items-center gap-2 shrink-0">
         <div id="mobile-app-icon" class="w-9 h-9 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0"></div>
         <div>
           <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-          <div class="text-[10px] text-slate-500">v3.9 · Schema v9</div>
+          <div class="text-[10px] text-slate-500">v4.2 · Schema v9</div>
         </div>
       </div>
       <button onclick="toggleLang()" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 shrink-0" id="mobile-lang-btn">EN / 中文</button>
@@ -176,21 +188,21 @@
 
         <!-- Payment Method (Left) & Date (Right) -->
         <div class="grid grid-cols-5 gap-2">
-          <div class="col-span-3">
+          <div class="col-span-3 min-w-0">
             <label class="block text-[11px] font-medium text-slate-500 mb-1" id="lbl-payment"></label>
-            <select id="input-payment" onchange="handlePaymentChange(this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40"></select>
+            <select id="input-payment" onchange="handlePaymentChange(this.value)" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40"></select>
           </div>
-          <div class="col-span-2">
+          <div class="col-span-2 min-w-0 max-w-full box-border">
             <label class="block text-[11px] font-medium text-slate-500 mb-1" id="lbl-date"></label>
-            <input id="input-date" type="date" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
+            <input id="input-date" type="date" class="appearance-none min-w-0 max-w-full w-full box-border bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
           </div>
         </div>
 
         <!-- Inline Add New Payment Method Row -->
-        <div id="add-payment-inline" class="hidden flex items-center gap-2 p-2 rounded-xl bg-[#eef4f1] border border-[#cbdcd5]">
-          <input id="inline-payment-name" type="text" placeholder="e.g. Amex Platinum" class="flex-1 min-w-0 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmInlinePayment();}" />
-          <button type="button" onclick="confirmInlinePayment()" id="btn-inline-pay-add" class="btn-sage px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0">添加</button>
-          <button type="button" onclick="cancelInlinePayment()" id="btn-inline-pay-cancel" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 text-xs font-medium shrink-0">取消</button>
+        <div id="add-payment-inline" class="hidden flex items-center gap-2 bg-[#eef4f1] border border-[#cbdcd5] rounded-xl p-2">
+          <input id="inline-payment-name" type="text" placeholder="e.g. Amex Cobalt" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmInlinePayment();}" class="flex-1 min-w-0 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
+          <button type="button" id="btn-inline-pay-add" onclick="confirmInlinePayment()" class="btn-sage px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0">添加</button>
+          <button type="button" id="btn-inline-pay-cancel" onclick="cancelInlinePayment()" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 text-xs font-medium shrink-0">取消</button>
         </div>
 
         <!-- Location (with Smart Suggestion Chips) & Note -->
@@ -225,10 +237,10 @@
           <button onclick="fetchLiveRates(true)" title="Refresh rates" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs flex items-center justify-center">↻</button>
           <select id="summary-currency" onchange="renderSummary()" class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold"></select>
         </div>
-        <div id="summary-custom-dates" class="hidden w-full flex items-center gap-2 pt-1">
-          <input type="date" id="sum-start" onchange="renderSummary()" class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
-          <span class="text-slate-400 text-xs">–</span>
-          <input type="date" id="sum-end" onchange="renderSummary()" class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
+        <div id="summary-custom-dates" class="hidden w-full flex items-center gap-2 pt-1 min-w-0">
+          <input type="date" id="sum-start" onchange="renderSummary()" class="flex-1 min-w-0 max-w-full w-full appearance-none box-border bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
+          <span class="text-slate-400 text-xs shrink-0">–</span>
+          <input type="date" id="sum-end" onchange="renderSummary()" class="flex-1 min-w-0 max-w-full w-full appearance-none box-border bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
         </div>
       </div>
 
@@ -312,32 +324,32 @@
       <div id="records-list" class="space-y-2"></div>
     </section>
 
-    <!-- TAB 4: SETTINGS -->
+    <!-- TAB 4: SETTINGS (Exact order requested) -->
     <section id="tab-settings" class="hidden space-y-3">
 
-      <!-- Categories Management -->
+      <!-- 1. Categories Management -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
         <h3 class="text-sm font-semibold" id="lbl-set-cats"></h3>
         <div id="settings-cat-list" class="space-y-2"></div>
         <div class="flex gap-2 pt-1">
           <input id="new-cat-icon" type="text" placeholder="🎯" class="w-12 text-center bg-slate-50 border border-slate-200 rounded-lg px-1 py-1.5 text-sm" />
-          <input id="new-cat-zh" type="text" placeholder="中文名" class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
-          <input id="new-cat-en" type="text" placeholder="English" class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
-          <button onclick="addCategory()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">+</button>
+          <input id="new-cat-zh" type="text" placeholder="中文名" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
+          <input id="new-cat-en" type="text" placeholder="English" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
+          <button onclick="addCategory()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold shrink-0">+</button>
         </div>
       </div>
 
-      <!-- Payment Methods -->
+      <!-- 2. Payment Methods -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
         <h3 class="text-sm font-semibold" id="lbl-set-payments"></h3>
         <div id="settings-payment-list" class="space-y-1.5"></div>
         <div class="flex gap-2 pt-1">
-          <input id="new-payment-name" type="text" placeholder="e.g. Chase Sapphire" class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs" />
-          <button onclick="addPayment()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">+</button>
+          <input id="new-payment-name" type="text" placeholder="e.g. Chase Sapphire" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs" />
+          <button onclick="addPayment()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold shrink-0">+</button>
         </div>
       </div>
 
-      <!-- Recurring Expenses -->
+      <!-- 3. Recurring Expenses -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-semibold" id="lbl-set-recurring"></h3>
@@ -346,7 +358,7 @@
         <div id="settings-recurring-list" class="space-y-2"></div>
       </div>
 
-      <!-- Currencies -->
+      <!-- 4. Currencies & Rates -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-semibold" id="lbl-set-currencies"></h3>
@@ -356,12 +368,12 @@
         <div id="settings-currency-list" class="space-y-2"></div>
         <div class="flex gap-2 pt-1">
           <input id="new-cur-code" type="text" placeholder="EUR" maxlength="5" class="w-20 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs uppercase" />
-          <input id="new-cur-rate" type="number" step="0.0001" placeholder="Rate vs USD" class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
-          <button onclick="addCurrency()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">+</button>
+          <input id="new-cur-rate" type="number" step="0.0001" placeholder="Rate vs USD" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
+          <button onclick="addCurrency()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold shrink-0">+</button>
         </div>
       </div>
 
-      <!-- Backup & Restore -->
+      <!-- 5. Backup & Restore -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-2.5">
         <h3 class="text-sm font-semibold" id="lbl-set-backup"></h3>
         <div class="grid grid-cols-3 gap-2">
@@ -372,7 +384,7 @@
         </div>
       </div>
 
-      <!-- Gemini AI API Key Settings -->
+      <!-- 6. AI Settings (Gemini API Key with Edit Protection) -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-2.5">
         <div class="flex items-center justify-between">
           <div>
@@ -382,8 +394,8 @@
           <span id="api-key-status-badge" class="text-[10px] px-2 py-0.5 rounded-full font-semibold"></span>
         </div>
         <div class="flex gap-2">
-          <input id="setting-api-key" type="password" placeholder="AIza..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
-          <button type="button" onclick="toggleApiKeyVisibility()" class="px-2.5 rounded-xl bg-slate-100 text-xs text-slate-600">👁</button>
+          <input id="setting-api-key" type="password" placeholder="AIza..." class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
+          <button type="button" onclick="toggleApiKeyVisibility()" class="px-2.5 rounded-xl bg-slate-100 text-xs text-slate-600 shrink-0">👁</button>
           <button type="button" id="btn-edit-apikey" onclick="requestEditApiKey()" class="hidden px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold shrink-0">修改</button>
           <button type="button" id="btn-save-apikey" onclick="saveApiKey()" class="btn-sage px-3.5 rounded-xl text-xs font-semibold shrink-0">保存</button>
           <button type="button" id="btn-cancel-apikey" onclick="cancelEditApiKey()" class="hidden px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold shrink-0">取消</button>
@@ -394,9 +406,9 @@
         </div>
       </div>
 
-      <!-- Footer -->
+      <!-- 7. Footer -->
       <div class="pt-3 pb-2 text-center space-y-0.5">
-        <div class="text-xs font-medium text-slate-500">Expense Tracker Duo v3.9 · Schema v9</div>
+        <div class="text-xs font-medium text-slate-500">Expense Tracker Duo v4.2 · Schema v9</div>
         <div class="text-[11px] text-slate-400">Author: Tommy Xu</div>
       </div>
 
@@ -431,8 +443,10 @@
         <select id="edit-payment" class="bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs"></select>
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <input id="edit-date" type="date" class="bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs" />
-        <input id="edit-location" type="text" placeholder="Location" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs" />
+        <div class="min-w-0 max-w-full box-border">
+          <input id="edit-date" type="date" class="appearance-none min-w-0 max-w-full w-full box-border bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs" />
+        </div>
+        <input id="edit-location" type="text" placeholder="Location" class="min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs" />
       </div>
       <input id="edit-note" type="text" placeholder="Note" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs" />
       <div id="edit-receipt-area" class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-200"></div>
@@ -510,6 +524,7 @@ const DEFAULT_DATA = {
   rateUpdatedAt: null,
   rateSource: 'default',
   categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
+  deletedCategories: {},
   payments: ['Credit Card', 'Debit Card', 'Cash', 'Apple Pay'],
   transactions: [],
   recurringExpenses: [],
@@ -530,7 +545,7 @@ const I18N = {
     showTrend: '▸ 显示每日趋势', hideTrend: '▾ 隐藏每日趋势',
     breakdown: '分类占比', drillTitle: '分类下钻明细', drillAll: '全部记录', clearFilter: '显示全部',
     setAi: 'AI 识别设置 (Gemini API Key)', setAiDesc: '仅保存在手机本地浏览器，用于拍照识票与语音记账自动解析。',
-    saveBtn: '保存', keySet: '已配置', keyMissing: '未配置',
+    saveBtn: '保存', keySet: '已配置·锁定', keyMissing: '未配置',
     setCurrencies: '币种与汇率管理 (基准 USD=1)', refreshRates: '刷新最新汇率',
     setRecurring: '循环开销 / 固定月费', addRecurring: '+ 添加循环开销',
     setCats: '分类管理', setPayments: '支付方式管理', setBackup: '数据备份与恢复',
@@ -555,7 +570,7 @@ const I18N = {
     showTrend: '▸ Show Daily Trend', hideTrend: '▾ Hide Daily Trend',
     breakdown: 'Category Breakdown', drillTitle: 'Breakdown Details', drillAll: 'All Entries', clearFilter: 'Show All',
     setAi: 'AI Settings (Gemini API Key)', setAiDesc: 'Stored locally in your browser for Receipt OCR and Voice Parsing.',
-    saveBtn: 'Save', keySet: 'Active', keyMissing: 'Missing',
+    saveBtn: 'Save', keySet: 'Active · Locked', keyMissing: 'Missing',
     setCurrencies: 'Currencies & Rates (Base USD=1)', refreshRates: 'Refresh Live Rates',
     setRecurring: 'Recurring Expenses', addRecurring: '+ Add Recurring',
     setCats: 'Manage Categories', setPayments: 'Payment Methods', setBackup: 'Backup & Restore',
@@ -590,6 +605,13 @@ let editingCatId = null;
 let isEditingApiKey = false;
 
 function t(k) { return I18N[state.lang]?.[k] ?? k; }
+function resolveCat(id) {
+  const active = state.categories.find(c => c.id === id);
+  if (active) return active;
+  const del = state.deletedCategories?.[id];
+  if (del) return { ...del, nameZh: `${del.nameZh} (deleted)`, nameEn: `${del.nameEn} (deleted)`, isDeleted: true };
+  return { id, nameZh: `${id} (deleted)`, nameEn: `${id} (deleted)`, icon: '📦', color: '#94a3b8', isDeleted: true };
+}
 function catName(c) { return state.lang === 'zh' ? c.nameZh : c.nameEn; }
 function renderCatIcon(icon) {
   if (icon === 'tennis-racket' || icon === 'tennis-player') return TENNIS_RACKET_SVG;
@@ -616,6 +638,7 @@ function loadData() {
 function migrateData(data) {
   const d = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DATA)), data || {});
   if (!Array.isArray(d.categories) || !d.categories.length) d.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+  if (!d.deletedCategories || typeof d.deletedCategories !== 'object') d.deletedCategories = {};
   if (!Array.isArray(d.transactions)) d.transactions = [];
   if (!Array.isArray(d.recurringExpenses)) d.recurringExpenses = [];
   if (!Array.isArray(d.payments) || !d.payments.length) d.payments = [...DEFAULT_DATA.payments];
@@ -628,13 +651,6 @@ function migrateData(data) {
     if (c.id === 'sports') c.icon = 'tennis-racket';
     if (c.id === 'travel') c.icon = '✈️';
     if (typeof c.hidden !== 'boolean') c.hidden = false;
-  });
-  d.categories.sort((a, b) => {
-    const ia = CORE_ORDER.indexOf(a.id), ib = CORE_ORDER.indexOf(b.id);
-    if (ia !== -1 && ib !== -1) return ia - ib;
-    if (ia !== -1) return -1;
-    if (ib !== -1) return 1;
-    return 0;
   });
   d.transactions.forEach(tx => {
     if (tx.categoryId === 'dining') tx.categoryId = 'food';
@@ -723,6 +739,9 @@ function populateLinkedExpenses() {
 
 function renderCategoryGrid() {
   const visible = state.categories.filter(c => !c.hidden);
+  if (visible.length && !visible.some(c => c.id === selectedCategory)) {
+    selectedCategory = visible[0].id;
+  }
   const grid = document.getElementById('category-grid');
   grid.innerHTML = visible.map(c => `
     <button type="button" onclick="selectCategory('${c.id}')" class="cat-btn snap-start min-w-[72px] shrink-0 flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-xl border border-slate-200 bg-white ${selectedCategory === c.id ? 'selected' : ''}">
@@ -989,13 +1008,18 @@ function saveTransaction() {
     showToast(state.lang === 'zh' ? '请输入有效金额' : 'Please enter a valid amount');
     return;
   }
+  const payVal = document.getElementById('input-payment').value;
+  if (payVal === '__ADD_NEW__') {
+    showToast(state.lang === 'zh' ? '请先完成新增付款方式' : 'Finish adding payment method first');
+    return;
+  }
   const tx = {
     id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
     type: entryMode,
     amount,
     currency: document.getElementById('input-currency').value || 'CAD',
     categoryId: selectedCategory,
-    payment: document.getElementById('input-payment').value || state.payments[0],
+    payment: payVal || state.payments[0],
     date: document.getElementById('input-date').value || todayStr(),
     time: nowTimeStr(),
     location: document.getElementById('input-location').value.trim(),
@@ -1191,14 +1215,14 @@ function renderSummary() {
   catChart = new Chart(document.getElementById('cat-chart'), {
     type: 'doughnut',
     data: {
-      labels: catEntries.map(([id]) => { const c = state.categories.find(x => x.id === id); return c ? catName(c) : id; }),
-      datasets: [{ data: catEntries.map(([, v]) => v), backgroundColor: catEntries.map(([id]) => state.categories.find(x => x.id === id)?.color || '#94a3b8') }]
+      labels: catEntries.map(([id]) => catName(resolveCat(id))),
+      datasets: [{ data: catEntries.map(([, v]) => v), backgroundColor: catEntries.map(([id]) => resolveCat(id).color || '#94a3b8') }]
     },
     options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { display: false } } }
   });
 
   document.getElementById('breakdown-list').innerHTML = catEntries.map(([id, v]) => {
-    const c = state.categories.find(x => x.id === id) || { id, nameZh: id, nameEn: id, color: '#94a3b8', icon: '📦' };
+    const c = resolveCat(id);
     const pct = grandTotal ? (v / grandTotal * 100).toFixed(1) : '0.0';
     return `
       <button onclick="drilldownCatId='${id}';renderSummary();" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl border ${drilldownCatId === id ? 'border-[#3e6659] bg-[#eef4f1]' : 'border-slate-100 hover:bg-slate-50'} text-xs">
@@ -1211,8 +1235,8 @@ function renderSummary() {
   const clearBtn = document.getElementById('btn-clear-drill');
   let drillList = filtered;
   if (drilldownCatId) {
-    const c = state.categories.find(x => x.id === drilldownCatId);
-    drillTitle.textContent = `${t('drillTitle')} · ${c ? catName(c) : drilldownCatId}`;
+    const c = resolveCat(drilldownCatId);
+    drillTitle.textContent = `${t('drillTitle')} · ${catName(c)}`;
     clearBtn.textContent = t('clearFilter');
     clearBtn.classList.remove('hidden');
     drillList = filtered.filter(x => x.categoryId === drilldownCatId);
@@ -1224,7 +1248,7 @@ function renderSummary() {
 }
 
 function renderTxRow(tx) {
-  const c = state.categories.find(x => x.id === tx.categoryId) || { nameZh: tx.categoryId, nameEn: tx.categoryId, color: '#64748b', icon: '📦' };
+  const c = resolveCat(tx.categoryId);
   const isRef = tx.type === 'refund';
   return `
     <div class="bg-white rounded-xl border border-slate-200/80 p-3 flex items-center gap-3">
@@ -1266,69 +1290,11 @@ function renderRecords() {
 }
 
 function renderSettings() {
-  document.getElementById('lbl-ai-settings').textContent = t('setAi');
-  document.getElementById('lbl-ai-desc').textContent = t('setAiDesc');
-  document.getElementById('lbl-ai-model').textContent = `Model: ${GEMINI_MODEL}`;
-  document.getElementById('btn-save-apikey').textContent = t('saveBtn');
-  document.getElementById('btn-edit-apikey').textContent = state.lang === 'zh' ? '修改' : 'Edit';
-  document.getElementById('btn-cancel-apikey').textContent = state.lang === 'zh' ? '取消' : 'Cancel';
-
-  const keyInput = document.getElementById('setting-api-key');
-  const editKeyBtn = document.getElementById('btn-edit-apikey');
-  const saveKeyBtn = document.getElementById('btn-save-apikey');
-  const cancelKeyBtn = document.getElementById('btn-cancel-apikey');
-  const isLocked = Boolean(state.apiKey) && !isEditingApiKey;
-
-  keyInput.value = state.apiKey || '';
-  keyInput.readOnly = isLocked;
-  if (isLocked) {
-    keyInput.className = 'flex-1 bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono text-slate-500 cursor-not-allowed focus:outline-none';
-    editKeyBtn.classList.remove('hidden');
-    saveKeyBtn.classList.add('hidden');
-    cancelKeyBtn.classList.add('hidden');
-  } else {
-    keyInput.className = 'flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40';
-    editKeyBtn.classList.add('hidden');
-    saveKeyBtn.classList.remove('hidden');
-    cancelKeyBtn.classList.toggle('hidden', !state.apiKey);
-  }
-
-  const badge = document.getElementById('api-key-status-badge');
-  if (state.apiKey) {
-    badge.textContent = t('keySet');
-    badge.className = 'text-[10px] px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-700 shrink-0';
-  } else {
-    badge.textContent = t('keyMissing');
-    badge.className = 'text-[10px] px-2 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-700 shrink-0';
-  }
-
-  document.getElementById('lbl-set-currencies').textContent = t('setCurrencies');
-  document.getElementById('btn-refresh-rates').textContent = t('refreshRates');
-  document.getElementById('settings-rate-updated').textContent = state.rateUpdatedAt ? `Updated: ${state.rateUpdatedAt} (${state.rateSource})` : '';
-  document.getElementById('settings-currency-list').innerHTML = Object.entries(state.currencies).map(([code, rate]) => `
-    <div class="flex items-center justify-between gap-2 text-xs">
-      <span class="font-semibold w-12">${code}</span>
-      <input type="number" step="0.0001" value="${rate}" ${code === 'USD' ? 'disabled' : ''} onchange="updateRate('${code}', this.value)" class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs" />
-      ${code !== 'USD' && code !== 'CAD' ? `<button onclick="delete state.currencies['${code}'];saveData();renderSettings();" class="text-slate-400 hover:text-red-500">✕</button>` : '<span class="w-4"></span>'}
-    </div>`).join('');
-
-  document.getElementById('lbl-set-recurring').textContent = t('setRecurring');
-  document.getElementById('btn-add-recurring').textContent = t('addRecurring');
-  document.getElementById('settings-recurring-list').innerHTML = state.recurringExpenses.map(r => `
-    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-      <div class="min-w-0">
-        <div class="font-semibold truncate ${r.active === false ? 'line-through text-slate-400' : ''}">${r.name}</div>
-        <div class="text-[11px] text-slate-500">${r.currency} ${r.amount.toFixed(2)} · ${t('freq')[r.freq]}</div>
-      </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="toggleRecurringActive('${r.id}')" class="px-2 py-1 rounded bg-white border border-slate-200 text-[10px]">${r.active === false ? '启用' : '暂停'}</button>
-        <button onclick="openRecurringModal('${r.id}')" class="px-2 py-1 rounded bg-white border border-slate-200 text-[10px]">✎</button>
-        <button onclick="deleteRecurring('${r.id}')" class="px-2 py-1 rounded bg-red-50 text-red-600 text-[10px]">✕</button>
-      </div>
-    </div>`).join('') || `<div class="text-xs text-slate-400">${t('noData')}</div>`;
-
+  // 1. Categories Management
   document.getElementById('lbl-set-cats').textContent = t('setCats');
-  document.getElementById('settings-cat-list').innerHTML = state.categories.map(c => {
+  document.getElementById('settings-cat-list').innerHTML = state.categories.map((c, idx) => {
+    const isFirst = idx === 0;
+    const isLast = idx === state.categories.length - 1;
     if (editingCatId === c.id) {
       return `
         <div class="flex flex-col gap-1.5 p-2 rounded-xl bg-[#eef4f1] border border-[#cbdcd5] text-xs">
@@ -1354,14 +1320,19 @@ function renderSettings() {
           <button type="button" onclick="startEditCategory('${c.id}')" class="font-medium truncate text-left text-slate-800 hover:text-[#2f5046] hover:underline decoration-dashed underline-offset-2" title="${state.lang === 'zh' ? '点击修改名称' : 'Tap to rename'}">${catName(c)}</button>
         </div>
         <div class="flex items-center gap-1 shrink-0">
+          <button type="button" onclick="moveCategory(${idx}, -1)" ${isFirst ? 'disabled' : ''} class="px-1.5 py-1 rounded text-[11px] bg-white border border-slate-200 ${isFirst ? 'opacity-30 cursor-not-allowed' : 'hover:bg-slate-100 text-slate-600'}" title="${state.lang === 'zh' ? '上移' : 'Move up'}">↑</button>
+          <button type="button" onclick="moveCategory(${idx}, 1)" ${isLast ? 'disabled' : ''} class="px-1.5 py-1 rounded text-[11px] bg-white border border-slate-200 ${isLast ? 'opacity-30 cursor-not-allowed' : 'hover:bg-slate-100 text-slate-600'}" title="${state.lang === 'zh' ? '下移' : 'Move down'}">↓</button>
           <button type="button" onclick="toggleCatHidden('${c.id}')" class="px-2.5 py-1 rounded text-[10px] bg-white border border-slate-200 shrink-0">${c.hidden ? t('show') : t('hide')}</button>
           ${state.categories.length > 1 ? `<button type="button" onclick="deleteCategory('${c.id}')" class="px-1.5 py-1 text-slate-400 hover:text-red-500 text-xs shrink-0" title="${t('del')}">✕</button>` : ''}
         </div>
       </div>`;
   }).join('');
 
+  // 2. Payment Methods
   document.getElementById('lbl-set-payments').textContent = t('setPayments');
   document.getElementById('settings-payment-list').innerHTML = state.payments.map((p, i) => {
+    const isFirst = i === 0;
+    const isLast = i === state.payments.length - 1;
     if (editingPaymentIndex === i) {
       return `
         <div class="flex items-center gap-1.5 p-1.5 rounded-lg bg-[#eef4f1] border border-[#cbdcd5] text-xs">
@@ -1375,11 +1346,80 @@ function renderSettings() {
     return `
       <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 text-xs">
         <button type="button" onclick="startEditPayment(${i})" class="truncate font-medium text-left text-slate-700 hover:text-[#2f5046] hover:underline decoration-dashed underline-offset-2 flex-1" title="${state.lang === 'zh' ? '点击修改名称' : 'Tap to rename'}">${p}</button>
-        ${state.payments.length > 1 ? `<button type="button" onclick="deletePayment(${i})" class="px-1.5 py-0.5 text-slate-400 hover:text-red-500 text-xs shrink-0" title="${t('del')}">✕</button>` : ''}
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" onclick="movePayment(${i}, -1)" ${isFirst ? 'disabled' : ''} class="px-1.5 py-0.5 rounded text-[11px] bg-white border border-slate-200 ${isFirst ? 'opacity-30 cursor-not-allowed' : 'hover:bg-slate-100 text-slate-600'}" title="${state.lang === 'zh' ? '上移' : 'Move up'}">↑</button>
+          <button type="button" onclick="movePayment(${i}, 1)" ${isLast ? 'disabled' : ''} class="px-1.5 py-0.5 rounded text-[11px] bg-white border border-slate-200 ${isLast ? 'opacity-30 cursor-not-allowed' : 'hover:bg-slate-100 text-slate-600'}" title="${state.lang === 'zh' ? '下移' : 'Move down'}">↓</button>
+          ${state.payments.length > 1 ? `<button type="button" onclick="deletePayment(${i})" class="px-1.5 py-0.5 text-slate-400 hover:text-red-500 text-xs shrink-0" title="${t('del')}">✕</button>` : ''}
+        </div>
       </div>`;
   }).join('');
 
+  // 3. Recurring Expenses
+  document.getElementById('lbl-set-recurring').textContent = t('setRecurring');
+  document.getElementById('btn-add-recurring').textContent = t('addRecurring');
+  document.getElementById('settings-recurring-list').innerHTML = state.recurringExpenses.map(r => `
+    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+      <div class="min-w-0">
+        <div class="font-semibold truncate ${r.active === false ? 'line-through text-slate-400' : ''}">${r.name}</div>
+        <div class="text-[11px] text-slate-500">${r.currency} ${r.amount.toFixed(2)} · ${t('freq')[r.freq]}</div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="toggleRecurringActive('${r.id}')" class="px-2 py-1 rounded bg-white border border-slate-200 text-[10px]">${r.active === false ? '启用' : '暂停'}</button>
+        <button onclick="openRecurringModal('${r.id}')" class="px-2 py-1 rounded bg-white border border-slate-200 text-[10px]">✎</button>
+        <button onclick="deleteRecurring('${r.id}')" class="px-2 py-1 rounded bg-red-50 text-red-600 text-[10px]">✕</button>
+      </div>
+    </div>`).join('') || `<div class="text-xs text-slate-400">${t('noData')}</div>`;
+
+  // 4. Currencies & Rates
+  document.getElementById('lbl-set-currencies').textContent = t('setCurrencies');
+  document.getElementById('btn-refresh-rates').textContent = t('refreshRates');
+  document.getElementById('settings-rate-updated').textContent = state.rateUpdatedAt ? `Updated: ${state.rateUpdatedAt} (${state.rateSource})` : '';
+  document.getElementById('settings-currency-list').innerHTML = Object.entries(state.currencies).map(([code, rate]) => `
+    <div class="flex items-center justify-between gap-2 text-xs">
+      <span class="font-semibold w-12">${code}</span>
+      <input type="number" step="0.0001" value="${rate}" ${code === 'USD' ? 'disabled' : ''} onchange="updateRate('${code}', this.value)" class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs" />
+      ${code !== 'USD' && code !== 'CAD' ? `<button onclick="delete state.currencies['${code}'];saveData();renderSettings();" class="text-slate-400 hover:text-red-500">✕</button>` : '<span class="w-4"></span>'}
+    </div>`).join('');
+
+  // 5. Backup & Restore
   document.getElementById('lbl-set-backup').textContent = t('setBackup');
+
+  // 6. AI Settings (Gemini API Key with Edit Protection)
+  document.getElementById('lbl-ai-settings').textContent = t('setAi');
+  document.getElementById('lbl-ai-desc').textContent = t('setAiDesc');
+  document.getElementById('lbl-ai-model').textContent = `Model: ${GEMINI_MODEL}`;
+  document.getElementById('btn-save-apikey').textContent = t('saveBtn');
+  document.getElementById('btn-edit-apikey').textContent = state.lang === 'zh' ? '修改' : 'Edit';
+  document.getElementById('btn-cancel-apikey').textContent = state.lang === 'zh' ? '取消' : 'Cancel';
+
+  const keyInput = document.getElementById('setting-api-key');
+  const editKeyBtn = document.getElementById('btn-edit-apikey');
+  const saveKeyBtn = document.getElementById('btn-save-apikey');
+  const cancelKeyBtn = document.getElementById('btn-cancel-apikey');
+  const isLocked = Boolean(state.apiKey) && !isEditingApiKey;
+
+  keyInput.value = state.apiKey || '';
+  keyInput.readOnly = isLocked;
+  if (isLocked) {
+    keyInput.className = 'flex-1 min-w-0 bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono text-slate-500 cursor-not-allowed focus:outline-none';
+    editKeyBtn.classList.remove('hidden');
+    saveKeyBtn.classList.add('hidden');
+    cancelKeyBtn.classList.add('hidden');
+  } else {
+    keyInput.className = 'flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40';
+    editKeyBtn.classList.add('hidden');
+    saveKeyBtn.classList.remove('hidden');
+    cancelKeyBtn.classList.toggle('hidden', !state.apiKey);
+  }
+
+  const badge = document.getElementById('api-key-status-badge');
+  if (state.apiKey) {
+    badge.textContent = t('keySet');
+    badge.className = 'text-[10px] px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-700 shrink-0';
+  } else {
+    badge.textContent = t('keyMissing');
+    badge.className = 'text-[10px] px-2 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-700 shrink-0';
+  }
 }
 
 function requestEditApiKey() {
@@ -1434,6 +1474,22 @@ function toggleCatHidden(id) {
   const c = state.categories.find(x => x.id === id);
   if (c) { c.hidden = !c.hidden; saveData(); renderAll(); }
 }
+function moveCategory(index, delta) {
+  const target = index + delta;
+  if (target < 0 || target >= state.categories.length) return;
+  const arr = state.categories;
+  [arr[index], arr[target]] = [arr[target], arr[index]];
+  saveData();
+  renderAll();
+}
+function movePayment(index, delta) {
+  const target = index + delta;
+  if (target < 0 || target >= state.payments.length) return;
+  const arr = state.payments;
+  [arr[index], arr[target]] = [arr[target], arr[index]];
+  saveData();
+  renderAll();
+}
 function addCategory() {
   const icon = document.getElementById('new-cat-icon').value.trim() || '🏷️';
   const nameZh = document.getElementById('new-cat-zh').value.trim();
@@ -1486,10 +1542,11 @@ function deleteCategory(id) {
   if (!c) return;
   const ok = window.confirm(
     state.lang === 'zh'
-      ? `确定要删除分类「${catName(c)}」吗？`
-      : `Delete category "${catName(c)}"?`
+      ? `确定删除分类「${catName(c)}」吗？旧记录会保留原名并加上 (deleted)`
+      : `Delete category "${catName(c)}"? Existing records will keep "(deleted)".`
   );
   if (!ok) return;
+  state.deletedCategories[id] = { id: c.id, nameZh: c.nameZh, nameEn: c.nameEn, icon: c.icon, color: c.color };
   state.categories = state.categories.filter(x => x.id !== id);
   if (editingCatId === id) editingCatId = null;
   if (selectedCategory === id) selectedCategory = state.categories[0].id;
@@ -1575,11 +1632,22 @@ function savePaymentEdit(index) {
 
 function deletePayment(index) {
   if (state.payments.length <= 1) return;
+  const oldName = state.payments[index];
+  const ok = window.confirm(
+    state.lang === 'zh'
+      ? `确定删除付款方式「${oldName}」吗？旧记录会保留并加上 (deleted)`
+      : `Delete "${oldName}"? History will keep "(deleted)".`
+  );
+  if (!ok) return;
+  const tag = oldName.endsWith('(deleted)') ? oldName : `${oldName} (deleted)`;
+  state.transactions.forEach(tx => { if (tx.payment === oldName) tx.payment = tag; });
+  state.recurringExpenses.forEach(r => { if (r.payment === oldName) r.payment = tag; });
   state.payments.splice(index, 1);
   if (editingPaymentIndex === index) editingPaymentIndex = -1;
   else if (editingPaymentIndex > index) editingPaymentIndex--;
   saveData();
   renderAll();
+  showToast(t('deleted'));
 }
 
 function handlePaymentChange(val) {
@@ -1633,7 +1701,7 @@ function openRecurringModal(id = null) {
   document.getElementById('rec-currency').innerHTML = Object.keys(state.currencies).map(c => `<option value="${c}">${c}</option>`).join('');
   document.getElementById('rec-currency').value = r?.currency || 'CAD';
   document.getElementById('rec-cat').innerHTML = state.categories.map(c => `<option value="${c.id}">${catName(c)}</option>`).join('');
-  document.getElementById('rec-cat').value = r?.categoryId || 'other';
+  document.getElementById('rec-cat').value = r?.categoryId || state.categories[0]?.id || 'other';
   document.getElementById('rec-payment').innerHTML = state.payments.map(p => `<option value="${p}">${p}</option>`).join('');
   document.getElementById('rec-payment').value = r?.payment || state.payments[0];
   document.getElementById('rec-freq').value = r?.freq || 'monthly';
@@ -1686,9 +1754,12 @@ function openEditModal(id) {
   document.getElementById('edit-amount').value = tx.amount;
   document.getElementById('edit-currency').innerHTML = Object.keys(state.currencies).map(c => `<option value="${c}">${c}</option>`).join('');
   document.getElementById('edit-currency').value = tx.currency;
-  document.getElementById('edit-cat').innerHTML = state.categories.map(c => `<option value="${c.id}">${(c.icon === 'tennis-racket' || c.icon === 'tennis-player') ? '🎾' : c.icon} ${catName(c)}</option>`).join('');
+  const catOpts = [...state.categories];
+  if (!catOpts.some(c => c.id === tx.categoryId)) catOpts.push(resolveCat(tx.categoryId));
+  document.getElementById('edit-cat').innerHTML = catOpts.map(c => `<option value="${c.id}">${(c.icon === 'tennis-racket' || c.icon === 'tennis-player') ? '🎾' : c.icon} ${catName(c)}</option>`).join('');
   document.getElementById('edit-cat').value = tx.categoryId;
-  document.getElementById('edit-payment').innerHTML = state.payments.map(p => `<option value="${p}">${p}</option>`).join('');
+  const payOpts = state.payments.includes(tx.payment) ? state.payments : [...state.payments, tx.payment];
+  document.getElementById('edit-payment').innerHTML = payOpts.map(p => `<option value="${p}">${p}</option>`).join('');
   document.getElementById('edit-payment').value = tx.payment;
   document.getElementById('edit-date').value = tx.date;
   document.getElementById('edit-location').value = tx.location || '';
