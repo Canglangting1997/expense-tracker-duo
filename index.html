@@ -6,10 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Expense Duo" />
-  <title>Expense Tracker Duo v2.9.8</title>
-  <!-- Colorful 3D Wallet App Icon (SVG Data URI) -->
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=298" />
-<link rel="icon" type="image/png" href="./apple-touch-icon.png?v=298" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=299" />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=299" />
+  <title>Expense Tracker Duo v2.9.9</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -66,22 +65,13 @@
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
 
-  <!-- Desktop / Expanded Inner Screen Sidebar -->
+  <!-- Desktop / Inner Screen Sidebar -->
   <aside class="hidden md:flex md:flex-col md:w-56 md:shrink-0 bg-white border-r border-slate-200 p-4 sticky top-0 h-screen">
     <div class="flex items-center gap-2.5 mb-6 px-1">
-      <div class="w-10 h-10 rounded-xl bg-[#f4f6f8] border border-slate-200/80 flex items-center justify-center shadow-sm shrink-0">
-        <svg class="w-7 h-7" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="14" y="13" width="32" height="16" rx="3" transform="rotate(-6 30 21)" fill="#10b981"/>
-          <rect x="22" y="15" width="26" height="14" rx="3" transform="rotate(5 35 22)" fill="#059669"/>
-          <rect x="10" y="21" width="44" height="30" rx="7" fill="#92400e"/>
-          <rect x="10" y="23" width="44" height="27" rx="7" fill="#b45309"/>
-          <rect x="37" y="30" width="18" height="12" rx="4" fill="#78350f"/>
-          <circle cx="44" cy="36" r="3" fill="#fbbf24"/>
-        </svg>
-      </div>
+      <div id="sidebar-app-icon" class="w-9 h-9 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden"></div>
       <div>
         <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-        <div class="text-[11px] text-slate-500">v2.9.8 · Schema v9</div>
+        <div class="text-[11px] text-slate-500">v2.9.9 · Schema v9</div>
       </div>
     </div>
     <nav class="space-y-1 flex-1" id="desktop-nav"></nav>
@@ -97,19 +87,10 @@
     <!-- Mobile Top Header -->
     <header class="md:hidden flex items-center justify-between mb-3 px-0.5">
       <div class="flex items-center gap-2">
-        <div class="w-9 h-9 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center shadow-sm shrink-0">
-          <svg class="w-6 h-6" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="14" y="13" width="32" height="16" rx="3" transform="rotate(-6 30 21)" fill="#10b981"/>
-            <rect x="22" y="15" width="26" height="14" rx="3" transform="rotate(5 35 22)" fill="#059669"/>
-            <rect x="10" y="21" width="44" height="30" rx="7" fill="#92400e"/>
-            <rect x="10" y="23" width="44" height="27" rx="7" fill="#b45309"/>
-            <rect x="37" y="30" width="18" height="12" rx="4" fill="#78350f"/>
-            <circle cx="44" cy="36" r="3" fill="#fbbf24"/>
-          </svg>
-        </div>
+        <div id="mobile-app-icon" class="w-8 h-8 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden"></div>
         <div>
           <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-          <div class="text-[10px] text-slate-500">v2.9.8 · Schema v9</div>
+          <div class="text-[10px] text-slate-500">v2.9.9 · Schema v9</div>
         </div>
       </div>
       <button onclick="toggleLang()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700" id="mobile-lang-btn">EN / 中文</button>
@@ -128,7 +109,7 @@
           <span id="gps-badge" class="text-[11px] px-2 py-1 rounded-lg bg-slate-100 text-slate-600 cursor-pointer" onclick="detectLocationAndCurrency(true)">📍 USD</span>
         </div>
 
-        <!-- Side-by-Side AI Buttons: Scan Receipt + Voice Input -->
+        <!-- Scan Receipt + Voice Input Buttons -->
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="document.getElementById('receipt-file-input').click()" class="btn-sage rounded-xl py-2.5 px-3 flex items-center justify-center gap-2 text-sm font-semibold">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
@@ -170,7 +151,7 @@
           <select id="input-linked-expense" class="w-full bg-white border border-emerald-200 rounded-lg px-2.5 py-2 text-xs focus:outline-none"></select>
         </div>
 
-        <!-- Strictly 4x2 Category Grid -->
+        <!-- 4x2 Category Grid -->
         <div>
           <label class="block text-xs font-medium text-slate-500 mb-1.5" id="lbl-category"></label>
           <div id="category-grid" class="grid grid-cols-4 gap-2"></div>
@@ -243,7 +224,7 @@
         </div>
       </div>
 
-      <!-- Full-width Recurring Expenses Card -->
+      <!-- Recurring Expenses Card -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 md:p-4 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <div>
@@ -261,7 +242,7 @@
         <div id="sum-recurring-list" class="space-y-1.5"></div>
       </div>
 
-      <!-- Daily Trend Toggle (Hidden by default) -->
+      <!-- Trend Toggle (Hidden by default) -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 md:p-4">
         <button onclick="toggleDailyTrend()" class="w-full flex items-center justify-between text-xs font-semibold text-slate-700">
           <span id="btn-toggle-trend">▸ 显示每日趋势</span>
@@ -309,27 +290,27 @@
     <!-- TAB 4: SETTINGS -->
     <section id="tab-settings" class="hidden space-y-3">
 
-      <!-- Gemini AI API Key Settings Card (AT VERY TOP) -->
+      <!-- Gemini AI API Key Settings -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between">
           <div>
             <h3 class="text-sm font-semibold" id="lbl-ai-settings">AI 识别设置 (Gemini API Key)</h3>
             <p class="text-[11px] text-slate-500 mt-0.5" id="lbl-ai-desc">仅保存在手机本地浏览器，用于拍照识票与语音记账自动解析。</p>
           </div>
-          <span id="api-key-status-badge" class="text-[10px] px-2 py-0.5 rounded-full font-semibold shrink-0"></span>
+          <span id="api-key-status-badge" class="text-[10px] px-2 py-0.5 rounded-full font-semibold"></span>
         </div>
         <div class="flex gap-2">
           <input id="setting-api-key" type="password" placeholder="AIza..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
-          <button type="button" onclick="toggleApiKeyVisibility()" class="px-2.5 rounded-xl bg-slate-100 text-xs text-slate-600" title="Show/Hide">👁</button>
+          <button type="button" onclick="toggleApiKeyVisibility()" class="px-2.5 rounded-xl bg-slate-100 text-xs text-slate-600">👁</button>
           <button type="button" onclick="saveApiKey()" class="btn-sage px-3.5 rounded-xl text-xs font-semibold" id="btn-save-apikey">保存</button>
         </div>
         <div class="flex items-center justify-between text-[11px] text-slate-400">
-          <span id="lbl-ai-model">Model: gemini-2.5-flash</span>
-          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-[#3e6659] underline">获取免费 API Key ↗</a>
+          <span>Model: gemini-2.5-flash</span>
+          <a href="https://aistudio.google.com/apikey" target="_blank" class="text-[#3e6659] underline">获取免费 API Key ↗</a>
         </div>
       </div>
 
-      <!-- Currencies & Live Rates -->
+      <!-- Currencies -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-semibold" id="lbl-set-currencies"></h3>
@@ -340,7 +321,7 @@
         <div class="flex gap-2 pt-1">
           <input id="new-cur-code" type="text" placeholder="EUR" maxlength="5" class="w-20 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs uppercase" />
           <input id="new-cur-rate" type="number" step="0.0001" placeholder="Rate vs USD" class="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
-          <button onclick="addCurrency()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold" id="btn-add-cur">+</button>
+          <button onclick="addCurrency()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold">+</button>
         </div>
       </div>
 
@@ -385,6 +366,7 @@
           <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importJSON(event)" />
         </div>
       </div>
+
     </section>
   </main>
 
@@ -468,8 +450,9 @@ const STORAGE_KEY = 'expense_tracker_duo_v1';
 const SCHEMA_VERSION = 9;
 const MAX_DIRECT_SLOTS = 8;
 
-// Colorful 3D-style inline SVG for Sports: red tennis racket with strings & bright yellow-green tennis ball
-const TENNIS_RACKET_SVG = `<svg class="w-6 h-6" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg"><path fill="#556B77" d="M12.2 21.6l2.2 2.2-6.6 6.6c-.6.6-1.6.6-2.2 0l-.1-.1c-.6-.6-.6-1.6 0-2.2l6.7-6.5z"/><path fill="#2C3E50" d="M11.6 21l3.4 3.4-1.8 1.8-3.4-3.4z"/><ellipse transform="rotate(-45 21.5 14.5)" cx="21.5" cy="14.5" rx="8.2" ry="10.2" fill="#E63946"/><ellipse transform="rotate(-45 21.5 14.5)" cx="21.5" cy="14.5" rx="6.2" ry="8.2" fill="#F8FAFC"/><path stroke="#CBD5E1" stroke-width="0.9" d="M16.5 11.5l8 8M19 8.5l8.5 8.5M15.5 14.5l6 6M19.5 19.5l6.5-6.5M16.5 16.5l8.5-8.5M22.5 20.5l5-5"/><circle cx="26.5" cy="25.5" r="5.5" fill="#C6E83D"/><path fill="none" stroke="#FFFFFF" stroke-width="1.2" d="M22.2 22.8c2.2 1.2 3.2 3.6 2.8 6.4M30.8 28.2c-2.2-1.2-3.2-3.6-2.8-6.4"/></svg>`;
+const WALLET_ICON_SVG = `<svg class="w-6 h-6" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="6" width="22" height="10" rx="2.5" fill="#4caf50"/><rect x="10" y="8" width="16" height="4" rx="1.2" fill="#81c784"/><rect x="4" y="10" width="28" height="20" rx="5" fill="#8c542e"/><rect x="5.5" y="11.5" width="25" height="17" rx="3.8" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="2 1.8"/><rect x="22" y="16" width="12" height="8" rx="3" fill="#6d3e1e"/><circle cx="27" cy="20" r="1.9" fill="#f5c542" stroke="#c4901a" stroke-width="0.6"/></svg>`;
+
+const TENNIS_PLAYER_SVG = `<svg class="w-6 h-6" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg"><path fill="#556B77" d="M12.2 21.6l2.2 2.2-6.6 6.6c-.6.6-1.6.6-2.2 0l-.1-.1c-.6-.6-.6-1.6 0-2.2l6.7-6.5z"/><path fill="#2C3E50" d="M11.6 21l3.4 3.4-1.8 1.8-3.4-3.4z"/><ellipse transform="rotate(-45 21.5 14.5)" cx="21.5" cy="14.5" rx="8.2" ry="10.2" fill="#E63946"/><ellipse transform="rotate(-45 21.5 14.5)" cx="21.5" cy="14.5" rx="6.2" ry="8.2" fill="#F8FAFC"/><path stroke="#CBD5E1" stroke-width="0.9" d="M16.5 11.5l8 8M19 8.5l8.5 8.5M15.5 14.5l6 6M19.5 19.5l6.5-6.5M16.5 16.5l8.5-8.5M22.5 20.5l5-5"/><circle cx="26.5" cy="25.5" r="5.5" fill="#C6E83D"/><path fill="none" stroke="#FFFFFF" stroke-width="1.2" d="M22.2 22.8c2.2 1.2 3.2 3.6 2.8 6.4M30.8 28.2c-2.2-1.2-3.2-3.6-2.8-6.4"/></svg>`;
 
 const CORE_ORDER = ['food', 'groceries', 'transportation', 'shopping', 'sports', 'travel'];
 
@@ -478,7 +461,7 @@ const DEFAULT_CATEGORIES = [
   { id: 'groceries', nameZh: '日用', nameEn: 'Groceries', icon: '🛒', color: '#52997f', hidden: false, inOther: false },
   { id: 'transportation', nameZh: '交通', nameEn: 'Transportation', icon: '🚗', color: '#4c7ea8', hidden: false, inOther: false },
   { id: 'shopping', nameZh: '购物', nameEn: 'Shopping', icon: '🛍️', color: '#9d6b99', hidden: false, inOther: false },
-  { id: 'sports', nameZh: '运动', nameEn: 'Sports', icon: 'tennis-racket', color: '#3b8c6e', hidden: false, inOther: false },
+  { id: 'sports', nameZh: '运动', nameEn: 'Sports', icon: 'tennis-player', color: '#3b8c6e', hidden: false, inOther: false },
   { id: 'travel', nameZh: '旅行', nameEn: 'Travel', icon: '✈️', color: '#3d8cb8', hidden: false, inOther: false },
   { id: 'other', nameZh: '其他', nameEn: 'Other', icon: '📦', color: '#7a8793', hidden: false, inOther: true }
 ];
@@ -502,7 +485,7 @@ const I18N = {
   zh: {
     tabs: { record: '记账', summary: '汇总', records: '明细', settings: '设置' },
     expense: '支出', refund: '退款',
-    scan: '拍照识票', voice: '语音记账', listening: '正在听…点击结束',
+    scan: '拍照识票', voice: '语音记账', listening: '录音中…点击结束',
     amountExp: '输入你的开销', amountRef: '输入退款金额',
     linkExpense: '关联原消费（可选）', category: '分类', more: '更多…',
     payment: '支付方式', date: '日期', location: '地点', note: '备注', save: '保存记录',
@@ -527,7 +510,7 @@ const I18N = {
   en: {
     tabs: { record: 'Record', summary: 'Summary', records: 'Records', settings: 'Settings' },
     expense: 'Expense', refund: 'Refund',
-    scan: 'Scan Receipt', voice: 'Voice Input', listening: 'Listening… Tap to stop',
+    scan: 'Scan Receipt', voice: 'Voice Input', listening: 'Recording… Tap to stop',
     amountExp: 'Input your expense', amountRef: 'Input refund amount',
     linkExpense: 'Link original expense (optional)', category: 'Category', more: 'More…',
     payment: 'Payment Method', date: 'Date', location: 'Location', note: 'Note', save: 'Save Entry',
@@ -570,7 +553,7 @@ let isListening = false;
 function t(k) { return I18N[state.lang]?.[k] ?? k; }
 function catName(c) { return state.lang === 'zh' ? c.nameZh : c.nameEn; }
 function renderCatIcon(icon) {
-  if (icon === 'tennis-racket' || icon === 'tennis-player') return TENNIS_RACKET_SVG;
+  if (icon === 'tennis-player') return TENNIS_PLAYER_SVG;
   return `<span class="text-xl leading-none">${icon}</span>`;
 }
 function todayStr() {
@@ -603,7 +586,7 @@ function migrateData(data) {
   d.categories.forEach(c => {
     if (c.id === 'dining') { c.id = 'food'; c.nameEn = 'Food'; c.nameZh = '餐饮'; }
     if (c.id === 'transport') { c.id = 'transportation'; c.nameEn = 'Transportation'; }
-    if (c.id === 'sports') c.icon = 'tennis-racket';
+    if (c.id === 'sports') c.icon = 'tennis-player';
     if (c.id === 'travel') c.icon = '✈️';
     if (typeof c.inOther !== 'boolean') c.inOther = !CORE_ORDER.includes(c.id);
     if (typeof c.hidden !== 'boolean') c.hidden = false;
@@ -757,6 +740,8 @@ function toggleMoreDrawer() {
 }
 
 function renderRecordForm() {
+  document.getElementById('sidebar-app-icon').innerHTML = WALLET_ICON_SVG;
+  document.getElementById('mobile-app-icon').innerHTML = WALLET_ICON_SVG;
   document.getElementById('btn-scan-label').textContent = t('scan');
   document.getElementById('btn-voice-label').textContent = isListening ? t('listening') : t('voice');
   document.getElementById('lbl-category').textContent = t('category');
@@ -876,7 +861,6 @@ async function toggleVoiceInput() {
   const btn = document.getElementById('voice-input-btn');
   const label = document.getElementById('btn-voice-label');
 
-  // 如果正在录音，点击则停止并发送给 Gemini
   if (isListening && mediaRecorder) {
     mediaRecorder.stop();
     return;
@@ -895,7 +879,6 @@ async function toggleVoiceInput() {
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     audioChunks = [];
-    // 自动匹配 iOS Safari 支持的音频格式 (通常是 audio/mp4)
     const mimeType = MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4'
                    : MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus'
                    : '';
@@ -963,57 +946,6 @@ async function toggleVoiceInput() {
     label.textContent = t('voice');
     setAiStatus((state.lang === 'zh' ? '无法启动麦克风：' : 'Mic error: ') + err.message, true);
   }
-}
-
-  recognition = new SpeechRec();
-  recognition.lang = state.lang === 'zh' ? 'zh-CN' : 'en-US';
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 1;
-
-  recognition.onstart = () => {
-    isListening = true;
-    btn.classList.add('btn-voice-active');
-    document.getElementById('btn-voice-label').textContent = t('listening');
-    setAiStatus(state.lang === 'zh' ? '请说话，例如：「昨天在 Costco 花了 120 加币买日用品」…' : 'Speak now, e.g. "Spent 45 CAD at Starbucks yesterday"…');
-  };
-  recognition.onend = () => {
-    isListening = false;
-    btn.classList.remove('btn-voice-active');
-    document.getElementById('btn-voice-label').textContent = t('voice');
-  };
-  recognition.onerror = e => {
-    setAiStatus((state.lang === 'zh' ? '语音识别出错：' : 'Voice error: ') + e.error, true);
-  };
-  recognition.onresult = async e => {
-    const transcript = e.results?.[0]?.[0]?.transcript || '';
-    if (!transcript) return;
-    if (!state.apiKey) {
-      document.getElementById('input-note').value = transcript;
-      setAiStatus(state.lang === 'zh' ? `已识别文字：「${transcript}」。请到「设置 → AI 识别设置」填入 Gemini API Key 以自动拆分金额/分类。` : `Heard: "${transcript}". Add Gemini API Key in Settings to auto-fill fields.`, true);
-      return;
-    }
-    setAiStatus(state.lang === 'zh' ? `已听到：「${transcript}」，正在解析…` : `Heard: "${transcript}". Parsing…`);
-    try {
-      const cats = state.categories.map(c => `${c.id}(${c.nameEn}/${c.nameZh})`).join(', ');
-      const pays = state.payments.join(', ');
-      const prompt = `Parse this spoken expense into ONLY raw JSON (no markdown): "${transcript}". Today is ${todayStr()}. Available currencies: ${Object.keys(state.currencies).join(',')}. Available categoryId: [${cats}]. Available payment: [${pays}]. Return keys: {"amount": number|null, "currency": string|null, "date": "YYYY-MM-DD", "location": string|null, "categoryId": string|null, "payment": string|null, "note": string}.`;
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json?.error?.message || `HTTP ${res.status}`);
-      const text = json.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      const parsed = JSON.parse(text.replace(/```json|```/g, '').trim());
-      applyParsedToForm(parsed);
-      setAiStatus(state.lang === 'zh' ? `✓ 已自动填入（原话：${transcript}），请核对后保存。` : `✓ Auto-filled from "${transcript}". Review & save.`);
-    } catch (err) {
-      document.getElementById('input-note').value = transcript;
-      setAiStatus((state.lang === 'zh' ? `解析失败（已填入备注）：` : 'Parse failed (kept in note): ') + err.message, true);
-    }
-  };
-  recognition.start();
 }
 
 function saveTransaction() {
@@ -1097,7 +1029,8 @@ function getSummaryRange() {
     return { start, end: todayStr(), months: 1 };
   }
   if (summaryPeriod === 'ytd') {
-    return { start: `${now.getFullYear()}-01-01`, end: todayStr(), months: now.getMonth() + 1 };
+    const start = `${now.getFullYear()}-01-01`;
+    return { start, end: todayStr(), months: now.getMonth() + 1 };
   }
   const start = document.getElementById('sum-start').value || todayStr();
   const end = document.getElementById('sum-end').value || todayStr();
@@ -1145,13 +1078,11 @@ function renderSummary() {
   const filtered = state.transactions.filter(tx => tx.date >= start && tx.date <= end);
 
   let varExpense = 0, totalRefund = 0;
-  const byCat = {};
-  const byDay = {};
+  const byCat = {}, byDay = {};
   filtered.forEach(tx => {
     const val = convert(tx.amount, tx.currency, targetCur);
-    if (tx.type === 'refund') {
-      totalRefund += val;
-    } else {
+    if (tx.type === 'refund') totalRefund += val;
+    else {
       varExpense += val;
       byCat[tx.categoryId] = (byCat[tx.categoryId] || 0) + val;
       byDay[tx.date] = (byDay[tx.date] || 0) + val;
@@ -1188,8 +1119,7 @@ function renderSummary() {
   document.getElementById('lbl-kpi-count').textContent = t('kpiCount');
   document.getElementById('kpi-total').textContent = `${targetCur} ${grandTotal.toFixed(2)}`;
   document.getElementById('kpi-total-sub').textContent = state.includeRecurringInTotal && recTotal > 0
-    ? (state.lang === 'zh' ? `含固定开销 ${targetCur} ${recTotal.toFixed(2)}` : `Incl. fixed ${targetCur} ${recTotal.toFixed(2)}`)
-    : '';
+    ? (state.lang === 'zh' ? `含固定开销 ${targetCur} ${recTotal.toFixed(2)}` : `Incl. fixed ${targetCur} ${recTotal.toFixed(2)}`) : '';
   document.getElementById('kpi-refund').textContent = `+${targetCur} ${totalRefund.toFixed(2)}`;
   document.getElementById('kpi-count').textContent = filtered.length;
 
@@ -1292,10 +1222,10 @@ function renderSettings() {
   const badge = document.getElementById('api-key-status-badge');
   if (state.apiKey) {
     badge.textContent = t('keySet');
-    badge.className = 'text-[10px] px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-700 shrink-0';
+    badge.className = 'text-[10px] px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-700';
   } else {
     badge.textContent = t('keyMissing');
-    badge.className = 'text-[10px] px-2 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-700 shrink-0';
+    badge.className = 'text-[10px] px-2 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-700';
   }
 
   document.getElementById('lbl-set-currencies').textContent = t('setCurrencies');
@@ -1348,8 +1278,7 @@ function renderSettings() {
 
 function saveApiKey() {
   state.apiKey = document.getElementById('setting-api-key').value.trim();
-  saveData();
-  renderSettings();
+  saveData(); renderSettings();
   showToast(state.lang === 'zh' ? 'API Key 已保存' : 'API Key saved');
 }
 function toggleApiKeyVisibility() {
@@ -1420,8 +1349,7 @@ function saveRecurring() {
   const amount = parseFloat(document.getElementById('rec-amount').value);
   if (!name || !amount || amount <= 0) return;
   const obj = {
-    id: id || 'rec_' + Date.now(),
-    name, amount,
+    id: id || 'rec_' + Date.now(), name, amount,
     currency: document.getElementById('rec-currency').value,
     categoryId: document.getElementById('rec-cat').value,
     payment: document.getElementById('rec-payment').value,
@@ -1432,9 +1360,7 @@ function saveRecurring() {
   if (id) {
     const idx = state.recurringExpenses.findIndex(x => x.id === id);
     if (idx !== -1) state.recurringExpenses[idx] = obj;
-  } else {
-    state.recurringExpenses.push(obj);
-  }
+  } else state.recurringExpenses.push(obj);
   saveData(); closeRecurringModal(); renderSettings(); showToast(t('saved'));
 }
 function toggleRecurringActive(id) {
@@ -1462,7 +1388,7 @@ function openEditModal(id) {
   document.getElementById('edit-amount').value = tx.amount;
   document.getElementById('edit-currency').innerHTML = Object.keys(state.currencies).map(c => `<option value="${c}">${c}</option>`).join('');
   document.getElementById('edit-currency').value = tx.currency;
-  document.getElementById('edit-cat').innerHTML = state.categories.map(c => `<option value="${c.id}">${(c.icon === 'tennis-racket' || c.icon === 'tennis-player') ? '🎾' : c.icon} ${catName(c)}</option>`).join('');
+  document.getElementById('edit-cat').innerHTML = state.categories.map(c => `<option value="${c.id}">${c.icon === 'tennis-player' ? '🎾' : c.icon} ${catName(c)}</option>`).join('');
   document.getElementById('edit-cat').value = tx.categoryId;
   document.getElementById('edit-payment').innerHTML = state.payments.map(p => `<option value="${p}">${p}</option>`).join('');
   document.getElementById('edit-payment').value = tx.payment;
