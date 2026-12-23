@@ -10,9 +10,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Expense Duo" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=440" />
-  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=440" />
-  <title>Expense Tracker Duo v4.4</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=450" />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=450" />
+  <title>Expense Tracker Duo v4.5</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -107,12 +107,12 @@
     <div class="flex items-center gap-2.5 mb-6 px-1">
       <div id="sidebar-app-icon" class="w-10 h-10 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0"></div>
       <div>
-        <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-        <div class="text-[11px] text-slate-500">v4.4 · Schema v9</div>
+        <div class="font-semibold text-base leading-tight">Expense Duo</div>
+        <div class="text-xs text-slate-500">v4.5 · Schema v9</div>
       </div>
     </div>
     <nav class="space-y-1 flex-1" id="desktop-nav"></nav>
-    <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-400 flex items-center justify-between">
+    <div class="pt-3 border-t border-slate-100 text-xs text-slate-400 flex items-center justify-between">
       <span id="sidebar-default-cur">Default: CAD</span>
       <button onclick="toggleLang()" class="px-2 py-1 rounded bg-slate-100 text-slate-600 font-medium hover:bg-slate-200" id="sidebar-lang-btn">EN / 中文</button>
     </div>
@@ -126,11 +126,11 @@
       <div class="flex items-center gap-2 shrink-0">
         <div id="mobile-app-icon" class="w-9 h-9 rounded-xl bg-[#f3f5f4] border border-slate-200/80 flex items-center justify-center shadow-sm overflow-hidden shrink-0"></div>
         <div>
-          <div class="font-semibold text-sm leading-tight">Expense Duo</div>
-          <div class="text-[10px] text-slate-500">v4.4 · Schema v9</div>
+          <div class="font-semibold text-[15px] leading-tight">Expense Duo</div>
+          <div class="text-[11px] text-slate-500">v4.5 · Schema v9</div>
         </div>
       </div>
-      <button onclick="toggleLang()" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-medium text-slate-700 shrink-0" id="mobile-lang-btn">EN / 中文</button>
+      <button onclick="toggleLang()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-medium text-slate-700 shrink-0" id="mobile-lang-btn">EN / 中文</button>
     </header>
 
     <!-- TAB 1: RECORD -->
@@ -140,19 +140,19 @@
         <!-- Row 1: Expense/Refund toggle & GPS badge -->
         <div class="flex items-center justify-between gap-2 min-w-0">
           <div class="inline-flex bg-slate-100 p-1 rounded-xl shrink-0">
-            <button id="mode-expense-btn" onclick="setEntryMode('expense')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition"></button>
-            <button id="mode-refund-btn" onclick="setEntryMode('refund')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition"></button>
+            <button id="mode-expense-btn" onclick="setEntryMode('expense')" class="px-3.5 py-1.5 rounded-lg text-[13px] font-semibold transition"></button>
+            <button id="mode-refund-btn" onclick="setEntryMode('refund')" class="px-3.5 py-1.5 rounded-lg text-[13px] font-semibold transition"></button>
           </div>
-          <span id="gps-badge" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 cursor-pointer shrink-0 font-medium" onclick="detectLocationAndCurrency(true)">📍 CAD</span>
+          <span id="gps-badge" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 cursor-pointer shrink-0 font-medium" onclick="detectLocationAndCurrency(true)">📍 CAD</span>
         </div>
 
         <!-- Row 2: Scan Receipt + Voice Input -->
         <div class="grid grid-cols-2 gap-2 min-w-0">
-          <button type="button" onclick="document.getElementById('receipt-file-input').click()" class="btn-sage rounded-xl py-2.5 px-3 flex items-center justify-center gap-1.5 text-sm font-semibold min-w-0">
+          <button type="button" onclick="document.getElementById('receipt-file-input').click()" class="btn-sage rounded-xl py-2.5 px-3 flex items-center justify-center gap-1.5 text-[15px] font-semibold min-w-0">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
             <span id="btn-scan-label" class="truncate">拍照识票</span>
           </button>
-          <button type="button" id="voice-input-btn" onclick="toggleVoiceInput()" class="btn-sage rounded-xl py-2.5 px-3 flex items-center justify-center gap-1.5 text-sm font-semibold min-w-0">
+          <button type="button" id="voice-input-btn" onclick="toggleVoiceInput()" class="btn-sage rounded-xl py-2.5 px-3 flex items-center justify-center gap-1.5 text-[15px] font-semibold min-w-0">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>
             <span id="btn-voice-label" class="truncate">语音记账</span>
           </button>
@@ -160,24 +160,24 @@
         </div>
 
         <!-- Status Hint Bar -->
-        <div id="ai-status-bar" class="hidden rounded-xl px-3 py-1.5 text-xs border" style="background: var(--sage-soft); border-color: var(--sage-border); color: var(--sage-bottom);"></div>
+        <div id="ai-status-bar" class="hidden rounded-xl px-3 py-1.5 text-[13px] border" style="background: var(--sage-soft); border-color: var(--sage-border); color: var(--sage-bottom);"></div>
 
         <!-- Row 3: Save Entry (Left) + Receipt Slot (Right) -->
         <div class="grid grid-cols-2 gap-2.5 items-stretch min-w-0">
           <button type="button" onclick="saveTransaction()" id="btn-save"
-            class="w-full h-14 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-1.5">
+            class="w-full h-14 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-semibold text-[15px] shadow-sm transition flex items-center justify-center gap-1.5">
             保存记录
           </button>
           <button type="button" id="no-receipt-slot" onclick="document.getElementById('receipt-file-input').click()"
             class="w-full h-14 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 hover:bg-slate-100/70 transition flex items-center justify-center gap-1.5 px-2 text-slate-400 min-w-0">
-            <span class="text-sm leading-none shrink-0">🧾</span>
-            <span class="text-[11px] font-medium truncate" id="lbl-no-receipt">暂无小票</span>
+            <span class="text-base leading-none shrink-0">🧾</span>
+            <span class="text-xs font-medium truncate" id="lbl-no-receipt">暂无小票</span>
           </button>
           <div id="pending-receipt-wrap" class="hidden w-full h-14 flex items-center gap-2 px-2 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
             <img id="pending-receipt-img" onclick="openLightbox(this.src)" class="w-10 h-10 object-cover rounded-lg border border-slate-300 cursor-pointer shrink-0" alt="receipt" />
             <div class="flex-1 min-w-0">
-              <div class="text-[11px] font-semibold text-slate-700 truncate" id="lbl-receipt-attached">小票</div>
-              <div class="text-[10px] text-slate-400 truncate" id="lbl-receipt-tap">点击放大</div>
+              <div class="text-xs font-semibold text-slate-700 truncate" id="lbl-receipt-attached">小票</div>
+              <div class="text-[11px] text-slate-400 truncate" id="lbl-receipt-tap">点击放大</div>
             </div>
             <button type="button" onclick="clearPendingReceipt()" class="p-1 text-slate-400 hover:text-red-500 text-sm shrink-0">✕</button>
           </div>
@@ -185,7 +185,7 @@
 
         <!-- Row 4: Amount + Currency -->
         <div class="min-w-0">
-          <label id="lbl-amount-prompt" class="block text-[11px] font-medium text-slate-500 mb-1"></label>
+          <label id="lbl-amount-prompt" class="block text-[13px] font-medium text-slate-500 mb-1"></label>
           <div class="flex items-stretch gap-2 min-w-0">
             <input id="input-amount" type="number" inputmode="decimal" step="0.01" placeholder="0.00"
               class="flex-1 min-w-0 text-3xl font-bold tracking-tight bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
@@ -195,47 +195,47 @@
 
         <!-- Refund Link Selector -->
         <div id="refund-link-wrap" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-xl p-2 space-y-1 min-w-0">
-          <label class="block text-xs font-semibold text-emerald-800" id="lbl-link-expense"></label>
-          <select id="input-linked-expense" class="w-full min-w-0 bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none"></select>
+          <label class="block text-[13px] font-semibold text-emerald-800" id="lbl-link-expense"></label>
+          <select id="input-linked-expense" class="w-full min-w-0 bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-sm focus:outline-none"></select>
         </div>
 
         <!-- Single-Row Horizontally Scrollable Category Strip -->
         <div class="min-w-0">
-          <label class="block text-[11px] font-medium text-slate-500 mb-1" id="lbl-category"></label>
+          <label class="block text-[13px] font-medium text-slate-500 mb-1" id="lbl-category"></label>
           <div id="category-grid" class="flex overflow-x-auto gap-2 snap-x no-scrollbar pb-0.5"></div>
         </div>
 
         <!-- Payment Method (Left) & Date (Right) -->
         <div class="grid grid-cols-5 gap-2 min-w-0">
           <div class="col-span-3 min-w-0">
-            <label class="block text-[11px] font-medium text-slate-500 mb-1" id="lbl-payment"></label>
+            <label class="block text-[13px] font-medium text-slate-500 mb-1" id="lbl-payment"></label>
             <select id="input-payment" onchange="handlePaymentChange(this.value)" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40"></select>
           </div>
           <div class="col-span-2 min-w-0 max-w-full box-border">
-            <label class="block text-[11px] font-medium text-slate-500 mb-1" id="lbl-date"></label>
-            <input id="input-date" type="date" class="appearance-none min-w-0 max-w-full w-full box-border bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
+            <label class="block text-[13px] font-medium text-slate-500 mb-1" id="lbl-date"></label>
+            <input id="input-date" type="date" class="appearance-none min-w-0 max-w-full w-full box-border bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
           </div>
         </div>
 
         <!-- Inline Add New Payment Method Row -->
         <div id="add-payment-inline" class="hidden flex items-center gap-2 bg-[#eef4f1] border border-[#cbdcd5] rounded-xl p-2 min-w-0">
-          <input id="inline-payment-name" type="text" placeholder="e.g. Amex Cobalt" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmInlinePayment();}" class="flex-1 min-w-0 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
-          <button type="button" id="btn-inline-pay-add" onclick="confirmInlinePayment()" class="btn-sage px-3 py-1.5 rounded-lg text-xs font-semibold shrink-0">添加</button>
-          <button type="button" id="btn-inline-pay-cancel" onclick="cancelInlinePayment()" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 text-xs font-medium shrink-0">取消</button>
+          <input id="inline-payment-name" type="text" placeholder="e.g. Amex Cobalt" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmInlinePayment();}" class="flex-1 min-w-0 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
+          <button type="button" id="btn-inline-pay-add" onclick="confirmInlinePayment()" class="btn-sage px-3 py-1.5 rounded-lg text-[13px] font-semibold shrink-0">添加</button>
+          <button type="button" id="btn-inline-pay-cancel" onclick="cancelInlinePayment()" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 text-[13px] font-medium shrink-0">取消</button>
         </div>
 
         <!-- Location & Note -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2 min-w-0">
           <div class="space-y-1 min-w-0">
             <div class="flex items-center justify-between">
-              <label class="block text-[11px] font-medium text-slate-500" id="lbl-location"></label>
-              <button type="button" onclick="detectLocationAndCurrency(true)" class="text-[10px] text-[#3e6659] font-medium" id="btn-loc-refresh">📍 定位附近</button>
+              <label class="block text-[13px] font-medium text-slate-500" id="lbl-location"></label>
+              <button type="button" onclick="detectLocationAndCurrency(true)" class="text-xs text-[#3e6659] font-medium" id="btn-loc-refresh">📍 定位附近</button>
             </div>
             <input id="input-location" type="text" oninput="renderLocationSuggestions()" onfocus="renderLocationSuggestions()" placeholder="e.g. Costco / Oakville" class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
             <div id="location-suggestions" class="flex flex-wrap gap-1.5"></div>
           </div>
           <div class="min-w-0">
-            <label class="block text-[11px] font-medium text-slate-500 mb-1" id="lbl-note"></label>
+            <label class="block text-[13px] font-medium text-slate-500 mb-1" id="lbl-note"></label>
             <input id="input-note" type="text" placeholder="..." class="w-full min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
           </div>
         </div>
@@ -247,35 +247,35 @@
     <section id="tab-summary" class="hidden space-y-3 min-w-0">
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 md:p-4 flex flex-wrap items-center justify-between gap-2.5 overflow-x-hidden">
         <div class="inline-flex bg-slate-100 p-1 rounded-xl shrink-0">
-          <button onclick="setSummaryPeriod('month')" id="sum-p-month" class="px-3 py-1.5 rounded-lg text-xs font-semibold"></button>
-          <button onclick="setSummaryPeriod('ytd')" id="sum-p-ytd" class="px-3 py-1.5 rounded-lg text-xs font-semibold"></button>
-          <button onclick="setSummaryPeriod('custom')" id="sum-p-custom" class="px-3 py-1.5 rounded-lg text-xs font-semibold"></button>
+          <button onclick="setSummaryPeriod('month')" id="sum-p-month" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold"></button>
+          <button onclick="setSummaryPeriod('ytd')" id="sum-p-ytd" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold"></button>
+          <button onclick="setSummaryPeriod('custom')" id="sum-p-custom" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold"></button>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <span id="summary-rate-badge" class="text-[11px] px-2 py-1 rounded-lg bg-slate-100 text-slate-500"></span>
-          <button onclick="fetchLiveRates(true)" title="Refresh rates" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs flex items-center justify-center">↻</button>
-          <select id="summary-currency" onchange="renderSummary()" class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold"></select>
+          <span id="summary-rate-badge" class="text-xs px-2 py-1 rounded-lg bg-slate-100 text-slate-500"></span>
+          <button onclick="fetchLiveRates(true)" title="Refresh rates" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm flex items-center justify-center">↻</button>
+          <select id="summary-currency" onchange="renderSummary()" class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-[13px] font-semibold"></select>
         </div>
         <div id="summary-custom-dates" class="hidden w-full flex items-center gap-2 pt-1 min-w-0">
-          <input type="date" id="sum-start" onchange="renderSummary()" class="flex-1 min-w-0 max-w-full w-full appearance-none box-border bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
+          <input type="date" id="sum-start" onchange="renderSummary()" class="flex-1 min-w-0 max-w-full w-full appearance-none box-border bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-sm" />
           <span class="text-slate-400 text-xs shrink-0">–</span>
-          <input type="date" id="sum-end" onchange="renderSummary()" class="flex-1 min-w-0 max-w-full w-full appearance-none box-border bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
+          <input type="date" id="sum-end" onchange="renderSummary()" class="flex-1 min-w-0 max-w-full w-full appearance-none box-border bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-sm" />
         </div>
       </div>
 
       <!-- KPIs -->
       <div class="grid grid-cols-2 md:grid-cols-3 gap-2.5 min-w-0">
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 col-span-2 md:col-span-1 min-w-0">
-          <div class="text-[11px] text-slate-500" id="lbl-kpi-total"></div>
+          <div class="text-xs text-slate-500" id="lbl-kpi-total"></div>
           <div class="text-2xl font-bold tracking-tight mt-0.5 truncate" id="kpi-total">$0.00</div>
-          <div class="text-[11px] text-slate-400 mt-0.5" id="kpi-total-sub"></div>
+          <div class="text-xs text-slate-400 mt-0.5" id="kpi-total-sub"></div>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 min-w-0">
-          <div class="text-[11px] text-slate-500" id="lbl-kpi-refund"></div>
+          <div class="text-xs text-slate-500" id="lbl-kpi-refund"></div>
           <div class="text-xl font-bold text-emerald-600 mt-0.5 truncate" id="kpi-refund">$0.00</div>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 min-w-0">
-          <div class="text-[11px] text-slate-500" id="lbl-kpi-count"></div>
+          <div class="text-xs text-slate-500" id="lbl-kpi-count"></div>
           <div class="text-xl font-bold mt-0.5" id="kpi-count">0</div>
         </div>
       </div>
@@ -284,15 +284,15 @@
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 md:p-4 space-y-2.5 overflow-x-hidden">
         <div class="flex items-center justify-between gap-2 min-w-0">
           <div class="min-w-0">
-            <h3 class="text-sm font-semibold truncate" id="lbl-sum-recurring"></h3>
-            <div class="text-[11px] text-slate-400" id="sum-recurring-total"></div>
+            <h3 class="text-[15px] font-semibold truncate" id="lbl-sum-recurring"></h3>
+            <div class="text-xs text-slate-400" id="sum-recurring-total"></div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <label class="flex items-center gap-1.5 text-[11px] text-slate-600 cursor-pointer">
+            <label class="flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
               <input type="checkbox" id="toggle-include-recurring" onchange="toggleIncludeRecurring()" class="accent-[#3e6659]" />
               <span id="lbl-include-recurring"></span>
             </label>
-            <button onclick="switchTab('settings')" class="text-[11px] font-medium px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700" id="btn-manage-recurring"></button>
+            <button onclick="switchTab('settings')" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700" id="btn-manage-recurring"></button>
           </div>
         </div>
         <div id="sum-recurring-list" class="space-y-1.5"></div>
@@ -300,7 +300,7 @@
 
       <!-- Daily Trend Toggle -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 md:p-4 overflow-x-hidden">
-        <button onclick="toggleDailyTrend()" class="w-full flex items-center justify-between text-xs font-semibold text-slate-700">
+        <button onclick="toggleDailyTrend()" class="w-full flex items-center justify-between text-[13px] font-semibold text-slate-700">
           <span id="btn-toggle-trend">▸ 显示每日趋势</span>
         </button>
         <div id="daily-trend-wrap" class="hidden mt-3 h-48">
@@ -310,7 +310,7 @@
 
       <!-- Category Breakdown -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 md:p-4 space-y-3 overflow-x-hidden">
-        <h3 class="text-sm font-semibold" id="lbl-breakdown"></h3>
+        <h3 class="text-[15px] font-semibold" id="lbl-breakdown"></h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center min-w-0">
           <div class="h-52 flex items-center justify-center min-w-0">
             <canvas id="cat-chart"></canvas>
@@ -322,8 +322,8 @@
       <!-- Drill-down Details -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 md:p-4 space-y-2.5 overflow-x-hidden">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-semibold truncate" id="lbl-drilldown-title"></h3>
-          <button onclick="clearDrilldown()" id="btn-clear-drill" class="hidden text-[11px] px-2 py-1 rounded-lg bg-slate-100 text-slate-600 shrink-0"></button>
+          <h3 class="text-[15px] font-semibold truncate" id="lbl-drilldown-title"></h3>
+          <button onclick="clearDrilldown()" id="btn-clear-drill" class="hidden text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 shrink-0"></button>
         </div>
         <div id="drilldown-list" class="space-y-2"></div>
       </div>
@@ -332,9 +332,9 @@
     <!-- TAB 3: RECORDS -->
     <section id="tab-records" class="hidden space-y-3 min-w-0">
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 flex flex-wrap gap-2 overflow-x-hidden">
-        <input id="rec-search" oninput="renderRecords()" type="text" placeholder="Search..." class="flex-1 min-w-[140px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none" />
-        <select id="rec-filter-cat" onchange="renderRecords()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs"></select>
-        <select id="rec-filter-type" onchange="renderRecords()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs">
+        <input id="rec-search" oninput="renderRecords()" type="text" placeholder="Search..." class="flex-1 min-w-[140px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none" />
+        <select id="rec-filter-cat" onchange="renderRecords()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-[13px]"></select>
+        <select id="rec-filter-type" onchange="renderRecords()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-[13px]">
           <option value="all" id="opt-type-all">All</option>
           <option value="expense" id="opt-type-exp">Expense</option>
           <option value="refund" id="opt-type-ref">Refund</option>
@@ -348,31 +348,31 @@
 
       <!-- 1. Categories Management -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3 overflow-x-hidden">
-        <h3 class="text-sm font-semibold" id="lbl-set-cats"></h3>
+        <h3 class="text-[15px] font-semibold" id="lbl-set-cats"></h3>
         <div id="settings-cat-list" class="space-y-2"></div>
         <div class="flex gap-2 pt-1 min-w-0">
           <input id="new-cat-icon" type="text" placeholder="🎯" class="w-12 shrink-0 text-center bg-slate-50 border border-slate-200 rounded-lg px-1 py-1.5 text-sm" />
-          <input id="new-cat-zh" type="text" placeholder="中文名" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
-          <input id="new-cat-en" type="text" placeholder="English" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
-          <button onclick="addCategory()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold shrink-0">+</button>
+          <input id="new-cat-zh" type="text" placeholder="中文名" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-sm" />
+          <input id="new-cat-en" type="text" placeholder="English" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-sm" />
+          <button onclick="addCategory()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-sm font-semibold shrink-0">+</button>
         </div>
       </div>
 
       <!-- 2. Payment Methods -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3 overflow-x-hidden">
-        <h3 class="text-sm font-semibold" id="lbl-set-payments"></h3>
+        <h3 class="text-[15px] font-semibold" id="lbl-set-payments"></h3>
         <div id="settings-payment-list" class="space-y-1.5"></div>
         <div class="flex gap-2 pt-1 min-w-0">
-          <input id="new-payment-name" type="text" placeholder="e.g. Chase Sapphire" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs" />
-          <button onclick="addPayment()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold shrink-0">+</button>
+          <input id="new-payment-name" type="text" placeholder="e.g. Chase Sapphire" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-sm" />
+          <button onclick="addPayment()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-sm font-semibold shrink-0">+</button>
         </div>
       </div>
 
       <!-- 3. Recurring Expenses -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3 overflow-x-hidden">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-semibold truncate" id="lbl-set-recurring"></h3>
-          <button onclick="openRecurringModal()" class="btn-sage text-xs px-3 py-1.5 rounded-lg font-semibold shrink-0" id="btn-add-recurring"></button>
+          <h3 class="text-[15px] font-semibold truncate" id="lbl-set-recurring"></h3>
+          <button onclick="openRecurringModal()" class="btn-sage text-[13px] px-3 py-1.5 rounded-lg font-semibold shrink-0" id="btn-add-recurring"></button>
         </div>
         <div id="settings-recurring-list" class="space-y-2"></div>
       </div>
@@ -380,25 +380,25 @@
       <!-- 4. Currencies & Rates -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-3 overflow-x-hidden">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-semibold truncate" id="lbl-set-currencies"></h3>
-          <button onclick="fetchLiveRates(true)" class="text-xs px-2.5 py-1.5 rounded-lg bg-[#eef4f1] text-[#2f5046] font-semibold shrink-0" id="btn-refresh-rates"></button>
+          <h3 class="text-[15px] font-semibold truncate" id="lbl-set-currencies"></h3>
+          <button onclick="fetchLiveRates(true)" class="text-[13px] px-2.5 py-1.5 rounded-lg bg-[#eef4f1] text-[#2f5046] font-semibold shrink-0" id="btn-refresh-rates"></button>
         </div>
-        <div class="text-[11px] text-slate-400" id="settings-rate-updated"></div>
+        <div class="text-xs text-slate-400" id="settings-rate-updated"></div>
         <div id="settings-currency-list" class="space-y-2"></div>
         <div class="flex gap-2 pt-1 min-w-0">
-          <input id="new-cur-code" type="text" placeholder="EUR" maxlength="5" class="w-20 shrink-0 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs uppercase" />
-          <input id="new-cur-rate" type="number" step="0.0001" placeholder="Rate vs USD" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs" />
-          <button onclick="addCurrency()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold shrink-0">+</button>
+          <input id="new-cur-code" type="text" placeholder="EUR" maxlength="5" class="w-20 shrink-0 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-sm uppercase" />
+          <input id="new-cur-rate" type="number" step="0.0001" placeholder="Rate vs USD" class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-sm" />
+          <button onclick="addCurrency()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-sm font-semibold shrink-0">+</button>
         </div>
       </div>
 
       <!-- 5. Backup & Restore -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-2.5 overflow-x-hidden">
-        <h3 class="text-sm font-semibold" id="lbl-set-backup"></h3>
+        <h3 class="text-[15px] font-semibold" id="lbl-set-backup"></h3>
         <div class="grid grid-cols-3 gap-2">
-          <button onclick="exportJSON()" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">JSON ↓</button>
-          <button onclick="exportCSV()" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">CSV ↓</button>
-          <button onclick="document.getElementById('import-json-input').click()" class="py-2 rounded-xl bg-slate-900 text-xs font-semibold text-white">JSON ↑</button>
+          <button onclick="exportJSON()" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[13px] font-semibold text-slate-700">JSON ↓</button>
+          <button onclick="exportCSV()" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[13px] font-semibold text-slate-700">CSV ↓</button>
+          <button onclick="document.getElementById('import-json-input').click()" class="py-2 rounded-xl bg-slate-900 text-[13px] font-semibold text-white">JSON ↑</button>
           <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importJSON(event)" />
         </div>
       </div>
@@ -407,19 +407,19 @@
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 space-y-2.5 overflow-x-hidden">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <h3 class="text-sm font-semibold" id="lbl-ai-settings">AI 识别设置 (Gemini API Key)</h3>
-            <p class="text-[11px] text-slate-500 mt-0.5" id="lbl-ai-desc">仅保存在手机本地浏览器，用于拍照识票与语音记账自动解析。</p>
+            <h3 class="text-[15px] font-semibold" id="lbl-ai-settings">AI 识别设置 (Gemini API Key)</h3>
+            <p class="text-xs text-slate-500 mt-0.5" id="lbl-ai-desc">仅保存在手机本地浏览器，用于拍照识票与语音记账自动解析。</p>
           </div>
-          <span id="api-key-status-badge" class="text-[10px] px-2 py-0.5 rounded-full font-semibold shrink-0"></span>
+          <span id="api-key-status-badge" class="text-[11px] px-2 py-0.5 rounded-full font-semibold shrink-0"></span>
         </div>
         <div class="flex gap-2 min-w-0">
-          <input id="setting-api-key" type="password" placeholder="AIza..." class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
-          <button type="button" onclick="toggleApiKeyVisibility()" class="px-2.5 rounded-xl bg-slate-100 text-xs text-slate-600 shrink-0">👁</button>
-          <button type="button" id="btn-edit-apikey" onclick="requestEditApiKey()" class="hidden px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold shrink-0">修改</button>
-          <button type="button" id="btn-save-apikey" onclick="saveApiKey()" class="btn-sage px-3.5 rounded-xl text-xs font-semibold shrink-0">保存</button>
-          <button type="button" id="btn-cancel-apikey" onclick="cancelEditApiKey()" class="hidden px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold shrink-0">取消</button>
+          <input id="setting-api-key" type="password" placeholder="AIza..." class="flex-1 min-w-0 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40" />
+          <button type="button" onclick="toggleApiKeyVisibility()" class="px-2.5 rounded-xl bg-slate-100 text-sm text-slate-600 shrink-0">👁</button>
+          <button type="button" id="btn-edit-apikey" onclick="requestEditApiKey()" class="hidden px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[13px] font-semibold shrink-0">修改</button>
+          <button type="button" id="btn-save-apikey" onclick="saveApiKey()" class="btn-sage px-3.5 rounded-xl text-[13px] font-semibold shrink-0">保存</button>
+          <button type="button" id="btn-cancel-apikey" onclick="cancelEditApiKey()" class="hidden px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-[13px] font-semibold shrink-0">取消</button>
         </div>
-        <div class="flex items-center justify-between text-[11px] text-slate-400">
+        <div class="flex items-center justify-between text-xs text-slate-400">
           <span id="lbl-ai-model">Model: gemini-3.5-flash-lite</span>
           <a href="https://aistudio.google.com/apikey" target="_blank" class="text-[#3e6659] underline">获取免费 API Key ↗</a>
         </div>
@@ -427,8 +427,8 @@
 
       <!-- 7. Footer -->
       <div class="pt-3 pb-2 text-center space-y-0.5">
-        <div class="text-xs font-medium text-slate-500">Expense Tracker Duo v4.4 · Schema v9</div>
-        <div class="text-[11px] text-slate-400">Author: Tommy Xu</div>
+        <div class="text-[13px] font-medium text-slate-500">Expense Tracker Duo v4.5 · Schema v9</div>
+        <div class="text-xs text-slate-400">Author: Tommy Xu</div>
       </div>
 
     </section>
@@ -758,9 +758,9 @@ function renderCategoryGrid() {
   }
   const grid = document.getElementById('category-grid');
   grid.innerHTML = visible.map(c => `
-    <button type="button" onclick="selectCategory('${c.id}')" class="cat-btn snap-start min-w-[72px] shrink-0 flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-xl border border-slate-200 bg-white ${selectedCategory === c.id ? 'selected' : ''}">
+    <button type="button" onclick="selectCategory('${c.id}')" class="cat-btn snap-start min-w-[74px] shrink-0 flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-xl border border-slate-200 bg-white ${selectedCategory === c.id ? 'selected' : ''}">
       <span style="color:${c.color}">${renderCatIcon(c.icon)}</span>
-      <span class="text-[11px] font-medium text-slate-700 truncate w-full text-center">${catName(c)}</span>
+      <span class="text-xs font-medium text-slate-700 truncate w-full text-center">${catName(c)}</span>
     </button>
   `).join('');
 }
@@ -783,7 +783,7 @@ function renderLocationSuggestions() {
   const list = filtered.slice(0, 6);
   wrap.innerHTML = list.map(name => `
     <button type="button" onclick="selectLocationSuggestion('${name.replace(/'/g, "\\'")}')"
-      class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 hover:bg-[#eef4f1] hover:text-[#2f5046] text-slate-600 transition max-w-[200px] truncate">
+      class="text-xs px-2.5 py-1 rounded-full bg-slate-100 hover:bg-[#eef4f1] hover:text-[#2f5046] text-slate-600 transition max-w-[200px] truncate">
       ${name}
     </button>
   `).join('');
@@ -1135,7 +1135,7 @@ function renderSummary() {
   ['month', 'ytd', 'custom'].forEach(p => {
     const b = document.getElementById(`sum-p-${p}`);
     b.textContent = t(p);
-    b.className = `px-3 py-1.5 rounded-lg text-xs font-semibold ${summaryPeriod === p ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500'}`;
+    b.className = `px-3 py-1.5 rounded-lg text-[13px] font-semibold ${summaryPeriod === p ? 'bg-white shadow-sm text-slate-900' : 'text-slate-500'}`;
   });
   const curSel = document.getElementById('summary-currency');
   const repCur = curSel.value || state.defaultCurrency || 'CAD';
@@ -1170,10 +1170,10 @@ function renderSummary() {
     recTotal += est;
     if (state.includeRecurringInTotal) byCat[r.categoryId] = (byCat[r.categoryId] || 0) + est;
     return `
-      <div class="flex items-center justify-between text-xs py-1.5 border-b border-slate-100 last:border-0">
+      <div class="flex items-center justify-between text-[13px] py-1.5 border-b border-slate-100 last:border-0">
         <div class="flex items-center gap-2 min-w-0">
           <span class="truncate font-medium text-slate-700">${r.name}</span>
-          <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 shrink-0">${t('freq')[r.freq]}</span>
+          <span class="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 shrink-0">${t('freq')[r.freq]}</span>
         </div>
         <span class="font-semibold text-slate-800 shrink-0">${targetCur} ${est.toFixed(2)}</span>
       </div>`;
@@ -1223,11 +1223,11 @@ function renderSummary() {
     const c = resolveCat(id);
     const pct = grandTotal ? (v / grandTotal * 100).toFixed(1) : '0.0';
     return `
-      <button onclick="drilldownCatId='${id}';renderSummary();" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl border ${drilldownCatId === id ? 'border-[#3e6659] bg-[#eef4f1]' : 'border-slate-100 hover:bg-slate-50'} text-xs min-w-0">
+      <button onclick="drilldownCatId='${id}';renderSummary();" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl border ${drilldownCatId === id ? 'border-[#3e6659] bg-[#eef4f1]' : 'border-slate-100 hover:bg-slate-50'} text-[13px] min-w-0">
         <span class="flex items-center gap-2 font-medium min-w-0"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${c.color}"></span><span class="truncate">${catName(c)}</span></span>
         <span class="font-semibold shrink-0 ml-2">${targetCur} ${v.toFixed(2)} <span class="text-slate-400 font-normal">(${pct}%)</span></span>
       </button>`;
-  }).join('') || `<div class="text-xs text-slate-400 text-center">${t('noData')}</div>`;
+  }).join('') || `<div class="text-[13px] text-slate-400 text-center">${t('noData')}</div>`;
 
   const drillTitle = document.getElementById('lbl-drilldown-title');
   const clearBtn = document.getElementById('btn-clear-drill');
@@ -1253,14 +1253,14 @@ function renderTxRow(tx) {
       <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-slate-50" style="color:${c.color}">${renderCatIcon(c.icon)}</div>
       <div class="flex-1 min-w-0">
         <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="text-xs font-semibold text-slate-800 truncate">${tx.location || catName(c)}</span>
-          ${tx.receiptImage ? `<button onclick="openLightbox('${tx.receiptImage}')" class="text-[10px] px-1.5 py-0.5 rounded bg-[#eef4f1] text-[#2f5046] font-medium shrink-0">🧾 ${t('receiptBadge')}</button>` : ''}
+          <span class="text-sm font-semibold text-slate-800 truncate">${tx.location || catName(c)}</span>
+          ${tx.receiptImage ? `<button onclick="openLightbox('${tx.receiptImage}')" class="text-[11px] px-1.5 py-0.5 rounded bg-[#eef4f1] text-[#2f5046] font-medium shrink-0">🧾 ${t('receiptBadge')}</button>` : ''}
         </div>
-        <div class="text-[11px] text-slate-400 truncate">${tx.date} ${tx.time || ''} · ${tx.payment}${tx.note ? ' · ' + tx.note : ''}</div>
+        <div class="text-xs text-slate-400 truncate">${tx.date} ${tx.time || ''} · ${tx.payment}${tx.note ? ' · ' + tx.note : ''}</div>
       </div>
       <div class="text-right shrink-0">
-        <div class="text-sm font-bold ${isRef ? 'text-emerald-600' : 'text-slate-900'}">${isRef ? '+' : ''}${tx.currency} ${tx.amount.toFixed(2)}</div>
-        <button onclick="openEditModal('${tx.id}')" class="text-[10px] text-slate-500 hover:text-slate-900 underline">${state.lang === 'zh' ? '编辑' : 'Edit'}</button>
+        <div class="text-[15px] font-bold ${isRef ? 'text-emerald-600' : 'text-slate-900'}">${isRef ? '+' : ''}${tx.currency} ${tx.amount.toFixed(2)}</div>
+        <button onclick="openEditModal('${tx.id}')" class="text-xs text-slate-500 hover:text-slate-900 underline">${state.lang === 'zh' ? '编辑' : 'Edit'}</button>
       </div>
     </div>`;
 }
@@ -1293,32 +1293,38 @@ function renderSettings() {
   document.getElementById('settings-cat-list').innerHTML = state.categories.map((c, idx) => {
     if (editingCatId === c.id) {
       return `
-        <div class="flex flex-col gap-1.5 p-2 rounded-xl bg-[#eef4f1] border border-[#cbdcd5] text-xs min-w-0">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <span class="shrink-0" style="color:${c.color}">${renderCatIcon(c.icon)}</span>
-            <input id="edit-cat-zh-${c.id}" type="text" value="${(c.nameZh || '').replace(/"/g, '&quot;')}" placeholder="中文名"
-              class="flex-1 min-w-0 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40"
-              onkeydown="if(event.key==='Enter'){event.preventDefault();saveCategoryEdit('${c.id}');}else if(event.key==='Escape'){cancelCategoryEdit();}" />
-            <input id="edit-cat-en-${c.id}" type="text" value="${(c.nameEn || '').replace(/"/g, '&quot;')}" placeholder="English"
-              class="flex-1 min-w-0 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40"
-              onkeydown="if(event.key==='Enter'){event.preventDefault();saveCategoryEdit('${c.id}');}else if(event.key==='Escape'){cancelCategoryEdit();}" />
-          </div>
-          <div class="flex items-center justify-end gap-1.5">
-            <button type="button" onclick="saveCategoryEdit('${c.id}')" class="btn-sage px-2.5 py-1 rounded-md text-[11px] font-semibold">${t('saveBtn')}</button>
-            <button type="button" onclick="cancelCategoryEdit()" class="px-2 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-[11px]">${state.lang === 'zh' ? '取消' : 'Cancel'}</button>
-          </div>
-        </div>`;
-    }
-    return `
-      <div class="drag-item flex items-center justify-between gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs min-w-0" data-drag-idx="${idx}">
+      <div class="drag-item flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm min-w-0" data-drag-idx="${idx}">
         <div class="flex items-center gap-2 min-w-0 flex-1">
           <span class="shrink-0" style="color:${c.color}">${renderCatIcon(c.icon)}</span>
           <button type="button" onclick="startEditCategory('${c.id}')" class="font-medium truncate text-left text-slate-800 hover:text-[#2f5046] hover:underline decoration-dashed underline-offset-2" title="${state.lang === 'zh' ? '点击修改名称' : 'Tap to rename'}">${catName(c)}</button>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" onclick="toggleCatHidden('${c.id}')" class="px-2 py-1 rounded text-[10px] bg-white border border-slate-200 shrink-0">${c.hidden ? t('show') : t('hide')}</button>
-          ${state.categories.length > 1 ? `<button type="button" onclick="deleteCategory('${c.id}')" class="px-1.5 py-1 text-slate-400 hover:text-red-500 text-xs shrink-0" title="${t('del')}">✕</button>` : ''}
-          <span class="drag-handle px-1.5 py-0.5 text-slate-400 hover:text-slate-600 text-base leading-none shrink-0" aria-label="Drag to reorder" title="${state.lang === 'zh' ? '按住上下拖动排序' : 'Drag to reorder'}">≡</span>
+          <button type="button" onclick="toggleCatHidden('${c.id}')" class="px-2 py-1 rounded text-xs bg-white border border-slate-200 shrink-0">${c.hidden ? t('show') : t('hide')}</button>
+          ${state.categories.length > 1 ? `<button type="button" onclick="deleteCategory('${c.id}')" class="px-1.5 py-1 text-slate-400 hover:text-red-500 text-sm shrink-0" title="${t('del')}">✕</button>` : ''}
+          <span class="drag-handle px-1.5 py-0.5 text-slate-400 hover:text-slate-600 text-lg leading-none shrink-0" aria-label="Drag to reorder" title="${state.lang === 'zh' ? '按住上下拖动排序' : 'Drag to reorder'}">≡</span>
+        </div>
+      </div>`;
+  }).join('');
+
+  // 2. Payment Methods
+  document.getElementById('lbl-set-payments').textContent = t('setPayments');
+  document.getElementById('settings-payment-list').innerHTML = state.payments.map((p, i) => {
+    if (editingPaymentIndex === i) {
+      return `
+        <div class="flex items-center gap-1.5 p-1.5 rounded-lg bg-[#eef4f1] border border-[#cbdcd5] text-sm min-w-0">
+          <input id="edit-payment-input-${i}" type="text" value="${p.replace(/"/g, '&quot;')}"
+            class="flex-1 min-w-0 bg-white border border-slate-200 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-[#3e6659]/40"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();savePaymentEdit(${i});}else if(event.key==='Escape'){cancelPaymentEdit();}" />
+          <button type="button" onclick="savePaymentEdit(${i})" class="btn-sage px-2.5 py-1 rounded-md text-xs font-semibold shrink-0">${t('saveBtn')}</button>
+          <button type="button" onclick="cancelPaymentEdit()" class="px-2 py-1 rounded-md bg-white border border-slate-200 text-slate-600 text-xs shrink-0">${state.lang === 'zh' ? '取消' : 'Cancel'}</button>
+        </div>`;
+    }
+    return `
+      <div class="drag-item flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200/60 text-sm min-w-0" data-drag-idx="${i}">
+        <button type="button" onclick="startEditPayment(${i})" class="truncate font-medium text-left text-slate-700 hover:text-[#2f5046] hover:underline decoration-dashed underline-offset-2 flex-1 min-w-0" title="${state.lang === 'zh' ? '点击修改名称' : 'Tap to rename'}">${p}</button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          ${state.payments.length > 1 ? `<button type="button" onclick="deletePayment(${i})" class="px-1.5 py-0.5 text-slate-400 hover:text-red-500 text-sm shrink-0" title="${t('del')}">✕</button>` : ''}
+          <span class="drag-handle px-1.5 py-0.5 text-slate-400 hover:text-slate-600 text-lg leading-none shrink-0" aria-label="Drag to reorder" title="${state.lang === 'zh' ? '按住上下拖动排序' : 'Drag to reorder'}">≡</span>
         </div>
       </div>`;
   }).join('');
